@@ -53,6 +53,18 @@ public class World {
         balls.clear();
     }
 
+    public void draw(DrawingContext gc) {
+        if (gc == null) {
+            throw new IllegalArgumentException("graphicsContext must not be null");
+        }
+        gc.clearRect(0, 0, width, height);
+        for (Ball ball : balls) {
+            if (ball instanceof PaintableBall) {
+                ((PaintableBall) ball).draw(gc);
+            }
+        }
+    }
+
     private boolean isInBounds(Ball ball) {
         Point center = ball.getCenter();
         double radius = ball.getRadius();

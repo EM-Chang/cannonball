@@ -1,6 +1,5 @@
 package com.nhnacademy.common;
 
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import lombok.Getter;
 import lombok.Setter;
@@ -36,7 +35,7 @@ public class PaintableBall extends Ball {
         this.color = color;
     }
 
-    public void draw(GraphicsContext gc) {
+    public void draw(DrawingContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

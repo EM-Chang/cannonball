@@ -14,6 +14,7 @@ public class PaintableBallDrawDemo extends Application {
     public void start(Stage stage) {
         Canvas canvas = new Canvas(800, 600);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+        DrawingContext drawingContext = new GraphicsContextAdapter(gc);
 
         // 배경 그리기
         gc.setFill(Color.WHITE);
@@ -24,9 +25,9 @@ public class PaintableBallDrawDemo extends Application {
         PaintableBall ball2 = new PaintableBall(250, 150, 30, Color.BLUE);
         PaintableBall ball3 = new PaintableBall(400, 200, 70, Color.GREEN);
 
-        ball1.draw(gc);
-        ball2.draw(gc);
-        ball3.draw(gc);
+        ball1.draw(drawingContext);
+        ball2.draw(drawingContext);
+        ball3.draw(drawingContext);
 
         Pane root = new Pane(canvas);
         Scene scene = new Scene(root);
