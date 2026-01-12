@@ -2,6 +2,7 @@ package com.nhnacademy.cannongame;
 
 import com.nhnacademy.common.Ball;
 import com.nhnacademy.common.Point;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import lombok.Getter;
 import lombok.Setter;
@@ -42,5 +43,22 @@ public class PaintableBall extends Ball {
             throw new IllegalArgumentException("color must not be null");
         }
         this.color = color;
+    }
+
+    public void draw(GraphicsContext gc) {
+        if (gc == null) {
+            throw new IllegalArgumentException("graphicsContext must not be null");
+        }
+        double radius = getRadius();
+        double diameter = radius * 2;
+        double left = getCenter().getX() - radius;
+        double top = getCenter().getY() - radius;
+
+        gc.setFill(color);
+        gc.setStroke(Color.BLACK);
+        // Oval is inscribed (내접된다: tangent to all sides) in the bounding box
+        // starting at (left, top).
+        gc.fillOval(left, top, diameter, diameter);
+        gc.strokeOval(left, top, diameter, diameter);
     }
 }
