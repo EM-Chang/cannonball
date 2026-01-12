@@ -6,7 +6,7 @@ import lombok.Setter;
 @Getter
 public class Ball {
     @Setter
-    private Point center; // Point is immutable
+    private Point center; // Immutable -> Do not try to change x/y inside.
     private double radius;
 
     public Ball(Point center, double radius) {

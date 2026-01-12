@@ -2,8 +2,13 @@ package com.nhnacademy.common;
 
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PointTest {
     @Test
@@ -28,5 +33,18 @@ class PointTest {
         Point point = new Point(3.0, 4.0);
 
         assertEquals(5.0, origin.distanceTo(point));
+    }
+
+    @Test
+    void fieldsAreFinalAndNoSettersExist() throws NoSuchFieldException {
+        assertTrue(Modifier.isFinal(Point.class.getDeclaredField("x").getModifiers()));
+        assertTrue(Modifier.isFinal(Point.class.getDeclaredField("y").getModifiers()));
+
+        Method[] methods = Point.class.getDeclaredMethods();
+        for (Method method : methods) {
+            String name = method.getName();
+            boolean looksLikeSetter = name.startsWith("set") && method.getParameterCount() == 1;
+            assertFalse(looksLikeSetter, "Point should not have setters");
+        }
     }
 }

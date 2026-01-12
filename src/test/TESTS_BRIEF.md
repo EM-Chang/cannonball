@@ -6,7 +6,7 @@
 - Radius validation rejects zero or negative values.
 - Null center is rejected.
 - moveTo(...) updates center and rejects null.
-- contains returns true for inside and boundary points, false for outside points.
+- contains(...) returns true for inside and boundary points, false for outside points.
 - getArea returns pi * r^2.
 
 ## com.nhnacademy.cannongame.PaintableBallTest
@@ -21,3 +21,4 @@
 - Constructor sets x/y.
 - Getters return stored values.
 - distanceTo(...) returns expected distance.
+- Fields are final and no setters exist.

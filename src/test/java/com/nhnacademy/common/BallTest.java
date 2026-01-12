@@ -44,7 +44,7 @@ class BallTest {
 
     @Test
     void moveToUpdatesCenter() {
-        // moveTo should update the center point
+        // moveTo(...) should update the center point
         Ball ball = new Ball(new Point(0, 0), 5);
 
         ball.moveTo(new Point(10, -3));
@@ -55,7 +55,7 @@ class BallTest {
 
     @Test
     void moveToRejectsNull() {
-        // moveTo should reject null
+        // moveTo(...) should reject null
         Ball ball = new Ball(new Point(0, 0), 5);
 
         assertThrows(IllegalArgumentException.class, () -> ball.moveTo(null));
@@ -71,7 +71,7 @@ class BallTest {
 
     @Test
     void containsReturnsFalseForOutsidePoint() {
-        // Outside point should not be contained
+        // contains(...) should retrun False for outside point.
         Ball ball = new Ball(new Point(0, 0), 5);
 
         assertFalse(ball.contains(new Point(6, 0)));
@@ -79,7 +79,7 @@ class BallTest {
 
     @Test
     void containsReturnsTrueForBoundaryPoint() {
-        // Boundary point should be contained
+        // contains(...) should return true for boundary point
         Ball ball = new Ball(new Point(0, 0), 5);
 
         assertTrue(ball.contains(5, 0));
