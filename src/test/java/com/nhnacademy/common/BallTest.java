@@ -1,7 +1,5 @@
-package com.nhnacademy.cannongame;
+package com.nhnacademy.common;
 
-import com.nhnacademy.common.Ball;
-import com.nhnacademy.common.Point;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;

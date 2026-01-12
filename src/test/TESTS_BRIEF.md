@@ -1,6 +1,6 @@
 # Tests Brief
 
-## com.nhnacademy.cannongame.BallTest
+## com.nhnacademy.common.BallTest
 - Constructor stores center/radius correctly.
 - Convenience constructor builds center from x/y.
 - Radius validation rejects zero or negative values.
