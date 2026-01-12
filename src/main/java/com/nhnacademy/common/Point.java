@@ -1,5 +1,6 @@
-package com.nhnacademy.cannongame;
+package com.nhnacademy.common;
 
+// Point is immutable
 public class Point {
     private final double x;
     private final double y;
@@ -20,6 +21,6 @@ public class Point {
     public double distanceTo(Point other) {
         double dx = other.x - this.x;
         double dy = other.y - this.y;
-        return Math.sqrt(dx * dx + dy * dy);
+        return Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
     }
 }

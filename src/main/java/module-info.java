@@ -5,4 +5,5 @@ module com.nhnacademy {
     requires transitive javafx.graphics;
 
     exports com.nhnacademy.cannongame;
+    exports com.nhnacademy.common;
 }
