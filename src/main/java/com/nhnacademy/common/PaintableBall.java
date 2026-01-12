@@ -1,7 +1,5 @@
-package com.nhnacademy.cannongame;
+package com.nhnacademy.common;
 
-import com.nhnacademy.common.Ball;
-import com.nhnacademy.common.Point;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import lombok.Getter;

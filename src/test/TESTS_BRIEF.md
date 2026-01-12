@@ -9,7 +9,7 @@
 - contains(...) returns true for inside and boundary points, false for outside points.
 - getArea returns pi * r^2.
 
-## com.nhnacademy.cannongame.PaintableBallTest
+## com.nhnacademy.common.PaintableBallTest
 - PaintableBall is an instance of Ball.
 - Constructor stores center/radius/color.
 - Default color is RED when color not provided.
