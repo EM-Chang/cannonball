@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PaintableBallTest {
     @Test
-    void isInstanceOfBall() {
+    void isInstanceOfBall_returnsTrue() {
         // PaintableBall should be a Ball
         PaintableBall ball = new PaintableBall(new Point(0, 0), 5, Color.BLUE);
 
@@ -22,7 +22,7 @@ class PaintableBallTest {
     }
 
     @Test
-    void constructorStoresValues() {
+    void constructor_storesValues() {
         // Constructor should store center, radius, and color
         Point center = new Point(2, 3);
         PaintableBall ball = new PaintableBall(center, 4, Color.GREEN);
@@ -34,7 +34,7 @@ class PaintableBallTest {
     }
 
     @Test
-    void defaultColorIsRed() {
+    void defaultColor_isRed() {
         // Default color should be RED when not provided
         PaintableBall ball = new PaintableBall(new Point(1, 1), 3);
 
@@ -42,14 +42,14 @@ class PaintableBallTest {
     }
 
     @Test
-    void constructorRejectsNullColor() {
+    void constructor_rejectsNullColor() {
         // Null color should be rejected
         assertThrows(IllegalArgumentException.class,
                 () -> new PaintableBall(new Point(0, 0), 5, null));
     }
 
     @Test
-    void setColorUpdatesValue() {
+    void setColor_updatesValue() {
         // setColor should update the color
         PaintableBall ball = new PaintableBall(new Point(0, 0), 5);
 
@@ -59,7 +59,7 @@ class PaintableBallTest {
     }
 
     @Test
-    void setColorRejectsNull() {
+    void setColor_rejectsNull() {
         // setColor should reject null
         PaintableBall ball = new PaintableBall(new Point(0, 0), 5);
 
@@ -67,7 +67,7 @@ class PaintableBallTest {
     }
 
     @Test
-    void parentMethodsWork() {
+    void parentMethods_work() {
         // Inherited methods should work
         PaintableBall ball = new PaintableBall(new Point(0, 0), 5);
 

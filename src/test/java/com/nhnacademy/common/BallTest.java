@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BallTest {
     @Test
-    void constructorStoresValues() {
+    void constructor_storesValues() {
         // Constructor should store center and radius as-is
         Ball ball = assertDoesNotThrow(() -> new Ball(new Point(10, 20), 5));
 
@@ -20,7 +20,7 @@ class BallTest {
     }
 
     @Test
-    void convenienceConstructorCreatesPoint() {
+    void convenienceConstructor_createsPoint() {
         // Convenience constructor should build center point correctly
         Ball ball = assertDoesNotThrow(() -> new Ball(3, 4, 7));
 
@@ -30,20 +30,20 @@ class BallTest {
     }
 
     @Test
-    void radiusValidationRejectsZeroOrNegative() {
+    void radiusValidation_rejectsZeroOrNegative() {
         // Radius must be strictly positive
         assertThrows(IllegalArgumentException.class, () -> new Ball(new Point(0, 0), 0));
         assertThrows(IllegalArgumentException.class, () -> new Ball(new Point(0, 0), -5));
     }
 
     @Test
-    void constructorRejectsNullCenter() {
+    void constructor_rejectsNullCenter() {
         // Null center should be rejected
         assertThrows(IllegalArgumentException.class, () -> new Ball((Point) null, 5));
     }
 
     @Test
-    void moveToUpdatesCenter() {
+    void moveTo_updatesCenter() {
         // moveTo(...) should update the center point
         Ball ball = new Ball(new Point(0, 0), 5);
 
@@ -54,7 +54,7 @@ class BallTest {
     }
 
     @Test
-    void moveToRejectsNull() {
+    void moveTo_rejectsNull() {
         // moveTo(...) should reject null
         Ball ball = new Ball(new Point(0, 0), 5);
 
@@ -62,7 +62,7 @@ class BallTest {
     }
 
     @Test
-    void containsReturnsTrueForInsidePoint() {
+    void contains_returnsTrueForInsidePoint() {
         // Inside point should be contained
         Ball ball = new Ball(new Point(0, 0), 5);
 
@@ -70,7 +70,7 @@ class BallTest {
     }
 
     @Test
-    void containsReturnsFalseForOutsidePoint() {
+    void contains_returnsFalseForOutsidePoint() {
         // contains(...) should retrun False for outside point.
         Ball ball = new Ball(new Point(0, 0), 5);
 
@@ -78,7 +78,7 @@ class BallTest {
     }
 
     @Test
-    void containsReturnsTrueForBoundaryPoint() {
+    void contains_returnsTrueForBoundaryPoint() {
         // contains(...) should return true for boundary point
         Ball ball = new Ball(new Point(0, 0), 5);
 
@@ -86,7 +86,7 @@ class BallTest {
     }
 
     @Test
-    void getAreaReturnsExpectedValue() {
+    void getArea_returnsExpectedValue() {
         // Area should match pi * r^2
         Ball ball = new Ball(new Point(0, 0), 2);
 

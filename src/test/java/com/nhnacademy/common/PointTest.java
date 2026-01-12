@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PointTest {
     @Test
-    void constructorSetsCoordinates() {
+    void constructor_setsCoordinates() {
         Point point = assertDoesNotThrow(() -> new Point(3.5, -7.2));
 
         assertEquals(3.5, point.getX());
@@ -20,7 +20,7 @@ class PointTest {
     }
 
     @Test
-    void gettersReturnValues() {
+    void getters_returnValues() {
         Point point = new Point(1.25, 4.5);
 
         assertEquals(1.25, point.getX());
@@ -28,7 +28,7 @@ class PointTest {
     }
 
     @Test
-    void distanceToReturnsExpectedValue() {
+    void distanceTo_returnsExpectedValue() {
         Point origin = new Point(0.0, 0.0);
         Point point = new Point(3.0, 4.0);
 
@@ -36,7 +36,7 @@ class PointTest {
     }
 
     @Test
-    void fieldsAreFinalAndNoSettersExist() throws NoSuchFieldException {
+    void fieldsAreFinalAndNoSettersExist_verifiesImmutability() throws NoSuchFieldException {
         assertTrue(Modifier.isFinal(Point.class.getDeclaredField("x").getModifiers()));
         assertTrue(Modifier.isFinal(Point.class.getDeclaredField("y").getModifiers()));
 

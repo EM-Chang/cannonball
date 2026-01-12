@@ -11,29 +11,22 @@ public class PaintableBall extends Ball {
 
     public PaintableBall(Point center, double radius, Color color) {
         super(center, radius);
-        if (color == null) {
-            throw new IllegalArgumentException("color must not be null");
-        }
-        this.color = color;
+        setColor(color);
     }
 
     public PaintableBall(double x, double y, double radius, Color color) {
         super(new Point(x, y), radius);
-        if (color == null) {
-            throw new IllegalArgumentException("color must not be null");
-        }
-        this.color = color;
-
+        setColor(color);
     }
 
     public PaintableBall(Point center, double radius) {
         super(center, radius);
-        this.color = Color.RED; // Default Color RED
+        setColor(Color.RED); // Default Color RED
     }
 
     public PaintableBall(double x, double y, double radius) {
         super(x, y, radius);
-        this.color = Color.RED; // Default Color RED
+        setColor(Color.RED); // Default Color RED
     }
 
     public void setColor(Color color) {

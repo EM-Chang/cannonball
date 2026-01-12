@@ -1,19 +1,13 @@
 package com.nhnacademy.common;
 
 import lombok.Getter;
-import lombok.Setter;
-
 @Getter
 public class Ball {
-    @Setter
     private Point center; // Immutable -> Do not try to change x/y inside.
     private double radius;
 
     public Ball(Point center, double radius) {
-        if (center == null) {
-            throw new IllegalArgumentException("center must not be null");
-        }
-        this.center = center;
+        setCenter(center);
         setRadius(radius);
     }
 
@@ -23,10 +17,7 @@ public class Ball {
     }
 
     public void moveTo(Point newCenter) {
-        if (newCenter == null) {
-            throw new IllegalArgumentException("center must not be null");
-        }
-        this.center = newCenter; // replace Point
+        setCenter(newCenter);
     }
 
     public boolean contains(Point p) {
@@ -47,5 +38,12 @@ public class Ball {
             throw new IllegalArgumentException("radius must be > 0");
         }
         this.radius = radius;
+    }
+
+    public void setCenter(Point center) {
+        if (center == null) {
+            throw new IllegalArgumentException("center must not be null");
+        }
+        this.center = center;
     }
 }
