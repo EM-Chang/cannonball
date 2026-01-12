@@ -21,4 +21,4 @@
 - Constructor sets x/y.
 - Getters return stored values.
 - distanceTo(...) returns expected distance.
-- Fields are final and no setters exist.
+- Fields are final and no setters exist (reflection check).
