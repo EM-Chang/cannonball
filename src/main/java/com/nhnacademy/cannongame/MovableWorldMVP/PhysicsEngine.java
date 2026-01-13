@@ -1,0 +1,38 @@
+package com.nhnacademy.cannongame.MovableWorldMVP;
+
+import com.nhnacademy.common.Ball;
+import com.nhnacademy.common.MovableBall;
+import com.nhnacademy.common.MovableWorld;
+import com.nhnacademy.common.Vector2D;
+
+public class PhysicsEngine {
+    private final double gravity;
+    private final double friction;
+
+    public PhysicsEngine(double gravity, double friction) {
+        this.gravity = gravity;
+        this.friction = friction;
+    }
+
+    public void update(MovableWorld world, double deltaTime, TrailVisualizer trailRenderer) {
+        // 물리 처리 목록:
+        // 1) 중력 적용
+        // 2) 마찰 적용
+        // 3) 속도 업데이트
+        // 4) 위치 이동
+        // 5) 궤적 기록
+        Vector2D gravityVector = new Vector2D(0, gravity);
+        double frictionFactor = Math.max(0, 1 - (friction * deltaTime));
+        for (Ball ball : world.getBalls()) {
+            if (ball instanceof MovableBall) {
+                MovableBall movableBall = (MovableBall) ball;
+                Vector2D velocity = movableBall.getVelocity();
+                velocity = velocity.add(gravityVector.multiply(deltaTime));
+                velocity = velocity.multiply(frictionFactor);
+                movableBall.setVelocity(velocity);
+                movableBall.move(deltaTime);
+                trailRenderer.record(movableBall);
+            }
+        }
+    }
+}

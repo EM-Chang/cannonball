@@ -26,6 +26,7 @@ class WorldDrawTest {
 
         assertDoesNotThrow(() -> world.draw(gc));
 
+        // Verify background is cleared for the full world size
         verify(gc).clearRect(0, 0, 200, 150);
     }
 

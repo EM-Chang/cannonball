@@ -18,4 +18,12 @@ public class Point {
         double dy = other.y - this.y;
         return Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
     }
+
+    public Point add(Vector2D vector) {
+        return new Point(x + vector.getX(), y + vector.getY());
+    }
+
+    public Vector2D subtract(Point other) {
+        return new Vector2D(x - other.x, y - other.y);
+    }
 }

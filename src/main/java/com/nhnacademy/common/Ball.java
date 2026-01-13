@@ -21,12 +21,23 @@ public class Ball {
     }
 
     public boolean contains(Point p) {
+        if (p == null) {
+            throw new IllegalArgumentException("point must not be null");
+        }
         double distance = center.distanceTo(p);
         return distance <= radius;
     }
 
     public boolean contains(double x, double y) {
         return contains(new Point(x, y));
+    }
+
+    public boolean isColliding(Ball other) {
+        if (other == null) {
+            return false;
+        }
+        double distance = center.distanceTo(other.getCenter());
+        return distance <= (this.radius + other.radius);
     }
 
     public double getArea() {

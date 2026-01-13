@@ -1,5 +1,9 @@
-package com.nhnacademy.common;
+package com.nhnacademy.cannongame.Demo;
 
+import com.nhnacademy.common.DrawingContext;
+import com.nhnacademy.common.GraphicsContextAdapter;
+import com.nhnacademy.common.PaintableBall;
+import com.nhnacademy.common.World;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -7,7 +11,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class WorldDrawDemo extends Application {
 
     @Override
@@ -26,6 +32,7 @@ public class WorldDrawDemo extends Application {
 
         // World 그리기
         world.draw(drawingContext);
+        log.info("WorldDrawDemo rendered with {} balls", world.getBallCount());
 
         Pane root = new Pane(canvas);
         Scene scene = new Scene(root);

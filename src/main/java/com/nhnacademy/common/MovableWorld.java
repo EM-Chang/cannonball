@@ -1,0 +1,15 @@
+package com.nhnacademy.common;
+
+public class MovableWorld extends World {
+    public MovableWorld(int width, int height) {
+        super(width, height);
+    }
+
+    public void update(double deltaTime) {
+        for (Ball ball : getBalls()) {
+            if (ball instanceof MovableBall) {
+                ((MovableBall) ball).move(deltaTime);
+            }
+        }
+    }
+}

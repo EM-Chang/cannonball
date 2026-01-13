@@ -4,6 +4,9 @@
 - Keep constructors free of direct field assignments when a setter exists.
 - Prefer explicit validation methods and reuse them in constructors and setters.
 - Avoid null unless explicitly allowed; validate inputs early.
+- ...Demo.java files have @slf4j
+- The names of fieds and parameters should have meaning basing designer's intension.
+
 
 ## Tests
 - Name tests as `methodOrScenario_expectedBehavior`.

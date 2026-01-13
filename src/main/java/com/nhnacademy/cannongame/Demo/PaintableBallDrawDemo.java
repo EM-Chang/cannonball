@@ -1,5 +1,8 @@
-package com.nhnacademy.common;
+package com.nhnacademy.cannongame.Demo;
 
+import com.nhnacademy.common.DrawingContext;
+import com.nhnacademy.common.GraphicsContextAdapter;
+import com.nhnacademy.common.PaintableBall;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
