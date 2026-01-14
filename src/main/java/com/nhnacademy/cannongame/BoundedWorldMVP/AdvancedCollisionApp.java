@@ -23,7 +23,17 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class AdvancedCollisionApp extends Application {
+    private static final int WORLD_WIDTH = 800;
+    private static final int WORLD_HEIGHT = 600;
+    private static final int MIN_BALL_COUNT = 1;
+    private static final int MAX_BALL_COUNT = 20;
+    private static final int INITIAL_BALL_COUNT = 5;
     private static final double GRAVITY = 500;
+    private static final int MIN_RADIUS = 10;
+    private static final int MAX_RADIUS = 29;
+    private static final int MIN_VELOCITY = -150;
+    private static final int MAX_VELOCITY = 150;
+    private static final int SPAWN_PADDING = 50;
 
     private BoundedWorld world;
     private Canvas canvas;
@@ -32,17 +42,21 @@ public class AdvancedCollisionApp extends Application {
     private Slider ballCountSlider;
     private boolean gravityEnabled = false;
 
+    public static void main(String[] args) {
+        launch(args);
+    }
+
     @Override
     public void start(Stage primaryStage) {
-        world = new BoundedWorld(800, 600);
-        canvas = new Canvas(800, 600);
+        world = new BoundedWorld(WORLD_WIDTH, WORLD_HEIGHT);
+        canvas = new Canvas(WORLD_WIDTH, WORLD_HEIGHT);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         drawingContext = new GraphicsContextAdapter(gc);
 
         gravityCheckbox = new CheckBox("중력 활성화");
         gravityCheckbox.setOnAction(e -> gravityEnabled = gravityCheckbox.isSelected());
 
-        ballCountSlider = new Slider(1, 20, 5);
+        ballCountSlider = new Slider(MIN_BALL_COUNT, MAX_BALL_COUNT, INITIAL_BALL_COUNT);
         ballCountSlider.setShowTickLabels(true);
         ballCountSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
             createBalls(newVal.intValue());
@@ -53,7 +67,7 @@ public class AdvancedCollisionApp extends Application {
 
         VBox root = new VBox(controls, canvas);
 
-        createBalls(5);
+        createBalls(INITIAL_BALL_COUNT);
 
         GameLoop timer = new GameLoop(world, new GameLoop.FrameCallbacks() {
             @Override
@@ -74,19 +88,19 @@ public class AdvancedCollisionApp extends Application {
         primaryStage.show();
     }
 
+    // createBalls repopulates the world based on the value from ballCountSlider)
     private void createBalls(int count) {
         world.clear();
         Random random = new Random();
         for (int i = 0; i < count; i++) {
             BoundedBall ball = new BoundedBall(
-                    new Point(50 + random.nextInt(700), 50 + random.nextInt(500)),
-                    10 + random.nextInt(20),
-                    Color.color(random.nextDouble(), random.nextDouble(), random.nextDouble())
-            );
+                    new Point(randomIntBetween(SPAWN_PADDING, WORLD_WIDTH - SPAWN_PADDING, random),
+                            randomIntBetween(SPAWN_PADDING, WORLD_HEIGHT - SPAWN_PADDING, random)),
+                    randomIntBetween(MIN_RADIUS, MAX_RADIUS, random),
+                    Color.color(random.nextDouble(), random.nextDouble(), random.nextDouble()));
             ball.setVelocity(new Vector2D(
-                    -150 + random.nextInt(300),
-                    -150 + random.nextInt(300)
-            ));
+                    randomIntBetween(MIN_VELOCITY, MAX_VELOCITY, random),
+                    randomIntBetween(MIN_VELOCITY, MAX_VELOCITY, random)));
             world.add(ball);
         }
     }
@@ -107,11 +121,12 @@ public class AdvancedCollisionApp extends Application {
     private void render() {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.WHITE);
-        gc.fillRect(0, 0, 800, 600);
+        gc.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         world.draw(drawingContext);
     }
 
-    public static void main(String[] args) {
-        launch(args);
+    private static int randomIntBetween(int minInclusive, int maxInclusive, Random random) {
+        return minInclusive + random.nextInt(maxInclusive - minInclusive + 1);
     }
+
 }

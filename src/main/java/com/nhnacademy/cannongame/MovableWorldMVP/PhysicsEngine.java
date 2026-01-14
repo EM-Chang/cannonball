@@ -17,7 +17,7 @@ public class PhysicsEngine {
     public void update(MovableWorld world, double deltaTime, TrailVisualizer trailRenderer) {
         // 물리 처리 목록:
         // 1) 중력 적용
-        // 2) 마찰 적용
+        // 2) 마찰 적용 : Simulation of air resistance
         // 3) 속도 업데이트
         // 4) 위치 이동
         // 5) 궤적 기록
@@ -26,12 +26,16 @@ public class PhysicsEngine {
         for (Ball ball : world.getBalls()) {
             if (ball instanceof MovableBall) {
                 MovableBall movableBall = (MovableBall) ball;
+                // The downcast(to subtype) lets it treat the object as a MovableBall
+                // so it can call methods like getVelocity(), setVelocity(), and move().
+
                 Vector2D velocity = movableBall.getVelocity();
                 velocity = velocity.add(gravityVector.multiply(deltaTime));
                 velocity = velocity.multiply(frictionFactor);
+
                 movableBall.setVelocity(velocity);
                 movableBall.move(deltaTime);
-                trailRenderer.record(movableBall);
+                trailRenderer.addRecord(movableBall);
             }
         }
     }

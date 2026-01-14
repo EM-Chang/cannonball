@@ -38,6 +38,10 @@ public class MovableWorldApp extends Application {
 
     private GameLoop gameLoop;
 
+    public static void main(String[] args) {
+        launch(args);
+    }
+
     @Override
     public void start(Stage stage) {
         world = new MovableWorld(WORLD_WIDTH, WORLD_HEIGHT);
@@ -93,7 +97,4 @@ public class MovableWorldApp extends Application {
         countLabel.setText("Balls: " + world.getBallCount());
     }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
 }

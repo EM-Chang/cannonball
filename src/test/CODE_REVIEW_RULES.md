@@ -6,6 +6,7 @@
 - Avoid null unless explicitly allowed; validate inputs early.
 - ...Demo.java files have @slf4j
 - The names of fieds and parameters should have meaning basing designer's intension.
+- Avoid magic number
 
 
 ## Tests

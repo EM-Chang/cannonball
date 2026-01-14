@@ -5,7 +5,7 @@ module com.nhnacademy {
     requires javafx.fxml;
     requires transitive javafx.graphics;
 
-    exports com.nhnacademy.cannongame.Demo;
+    exports com.nhnacademy.cannongame.SmallDemo;
     exports com.nhnacademy.cannongame.BoundedWorldMVP;
     exports com.nhnacademy.cannongame.MovableWorldMVP;
     exports com.nhnacademy.common;

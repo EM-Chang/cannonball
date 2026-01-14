@@ -75,7 +75,7 @@
                         <!-- Usage: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.nhnacademy.cannongame.Demo.BallWorldDemo</mainClass>
+                            <mainClass>com.nhnacademy.cannongame.SmallDemo.AddRandomBallDemo</mainClass>
                         </configuration>
                     </execution>
                 </executions>

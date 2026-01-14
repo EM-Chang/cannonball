@@ -1,4 +1,4 @@
-package com.nhnacademy.cannongame.Demo;
+package com.nhnacademy.cannongame.SmallDemo;
 
 import com.nhnacademy.common.DrawingContext;
 import com.nhnacademy.common.GraphicsContextAdapter;
@@ -16,7 +16,7 @@ import javafx.stage.Stage;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class BallWorldDemo extends Application {
+public class AddRandomBallDemo extends Application {
     private static final int WORLD_WIDTH = 800;
     private static final int WORLD_HEIGHT = 600;
     private static final int INITIAL_BALL_COUNT = 5;
@@ -48,7 +48,7 @@ public class BallWorldDemo extends Application {
 
         Pane root = new Pane(canvas);
         Scene scene = new Scene(root);
-        stage.setTitle("BallWorldDemo");
+        stage.setTitle("AddRandomBallDemo");
         stage.setScene(scene);
         stage.show();
 

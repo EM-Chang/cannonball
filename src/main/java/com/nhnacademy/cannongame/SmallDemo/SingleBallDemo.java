@@ -1,4 +1,4 @@
-package com.nhnacademy.cannongame.Demo;
+package com.nhnacademy.cannongame.SmallDemo;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

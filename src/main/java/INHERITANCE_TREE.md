@@ -19,12 +19,12 @@ World
 ## javafx.application.Application
 ```
 Application
-├─ AdvancedCollisionApp (com.nhnacademy.cannongame.BoundedWorldMVP.AdvancedCollisionApp)
-├─ BallWorldDemo (com.nhnacademy.cannongame.Demo.BallWorldDemo)
-├─ BoundedWorldApp (com.nhnacademy.cannongame.BoundedWorldMVP.BoundedWorldApp)
-├─ CollisionVisualDemo (com.nhnacademy.cannongame.Demo.CollisionVisualDemo)
-├─ SingleBallDemo (com.nhnacademy.cannongame.Demo.SingleBallDemo)
+├─ SingleBallDemo (com.nhnacademy.cannongame.SmallDemo.SingleBallDemo)
+├─ PaintableBallDrawDemo (com.nhnacademy.cannongame.SmallDemo.PaintableBallDrawDemo)
+├─ WorldDrawDemo (com.nhnacademy.cannongame.SmallDemo.WorldDrawDemo)
+├─ CollisionVisualDemo (com.nhnacademy.cannongame.SmallDemo.CollisionVisualDemo)
+├─ AddRandomBallDemo (com.nhnacademy.cannongame.SmallDemo.AddRandomBallDemo)
+├─ BasicBoundedWorldApp (com.nhnacademy.cannongame.BoundedWorldMVP.BasicBoundedWorldApp)
 ├─ MovableWorldApp (com.nhnacademy.cannongame.MovableWorldMVP.MovableWorldApp)
-├─ PaintableBallDrawDemo (com.nhnacademy.cannongame.Demo.PaintableBallDrawDemo)
-└─ WorldDrawDemo (com.nhnacademy.cannongame.Demo.WorldDrawDemo)
+└─ AdvancedCollisionApp (com.nhnacademy.cannongame.BoundedWorldMVP.AdvancedCollisionApp)
 ```

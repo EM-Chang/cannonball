@@ -58,7 +58,7 @@ public class BallSpawner {
             ball.setVelocity(new Vector2D(velocityX, velocityY));
 
             world.add(ball);
-            trailRenderer.record(ball);
+            trailRenderer.addRecord(ball);
         }
     }
 
@@ -72,7 +72,7 @@ public class BallSpawner {
 
         try {
             world.add(ball);
-            trailRenderer.record(ball);
+            trailRenderer.addRecord(ball);
             return true;
         } catch (IllegalArgumentException ignored) {
             return false;

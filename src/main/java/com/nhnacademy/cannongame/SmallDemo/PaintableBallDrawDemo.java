@@ -1,4 +1,4 @@
-package com.nhnacademy.cannongame.Demo;
+package com.nhnacademy.cannongame.SmallDemo;
 
 import com.nhnacademy.common.DrawingContext;
 import com.nhnacademy.common.GraphicsContextAdapter;

@@ -26,6 +26,7 @@ public class GameLoop extends AnimationTimer {
             return;
         }
         double deltaTime = (now - lastTime) / 1_000_000_000.0;
+        // AnimationTimer provides now in nanoseconds
         lastTime = now;
         callbacks.onBeforeUpdate(deltaTime);
         world.update(deltaTime);
@@ -34,6 +35,7 @@ public class GameLoop extends AnimationTimer {
 
     public interface FrameCallbacks {
         void onBeforeUpdate(double deltaTime);
+
         void onAfterUpdate();
     }
 }
