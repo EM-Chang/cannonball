@@ -1,6 +1,6 @@
 package com.nhnacademy.cannongame.BoundedWorldMVP;
 
-import com.nhnacademy.common.BoundedWorld;
+import com.nhnacademy.common.world.BoundedWorld;
 import javafx.animation.AnimationTimer;
 
 public class GameLoop extends AnimationTimer {

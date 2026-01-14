@@ -1,9 +1,9 @@
 package com.nhnacademy.cannongame.MovableWorldMVP;
 
-import com.nhnacademy.common.MovableBall;
-import com.nhnacademy.common.MovableWorld;
-import com.nhnacademy.common.Point;
-import com.nhnacademy.common.Vector2D;
+import com.nhnacademy.common.world.MovableBall;
+import com.nhnacademy.common.world.MovableWorld;
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
 import java.util.Random;
 import javafx.scene.paint.Color;
 

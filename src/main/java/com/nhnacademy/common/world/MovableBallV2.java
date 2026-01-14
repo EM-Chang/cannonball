@@ -1,5 +1,7 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.world;
 
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
 import javafx.scene.paint.Color;
 
 public class MovableBallV2 extends PaintableBall {

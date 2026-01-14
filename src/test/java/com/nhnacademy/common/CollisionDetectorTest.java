@@ -1,5 +1,8 @@
 package com.nhnacademy.common;
 
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.physics.CollisionDetector;
+import com.nhnacademy.common.world.BoundedBall;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

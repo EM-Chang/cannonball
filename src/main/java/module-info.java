@@ -8,5 +8,8 @@ module com.nhnacademy {
     exports com.nhnacademy.cannongame.SmallDemo;
     exports com.nhnacademy.cannongame.BoundedWorldMVP;
     exports com.nhnacademy.cannongame.MovableWorldMVP;
-    exports com.nhnacademy.common;
+    exports com.nhnacademy.common.geometry;
+    exports com.nhnacademy.common.physics;
+    exports com.nhnacademy.common.render;
+    exports com.nhnacademy.common.world;
 }

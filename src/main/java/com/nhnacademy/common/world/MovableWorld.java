@@ -1,4 +1,4 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.world;
 
 public class MovableWorld extends World {
     public MovableWorld(int width, int height) {

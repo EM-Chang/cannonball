@@ -1,13 +1,13 @@
 package com.nhnacademy.cannongame.BoundedWorldMVP;
 
-import com.nhnacademy.common.Ball;
-import com.nhnacademy.common.BoundedBall;
-import com.nhnacademy.common.BoundedWorld;
-import com.nhnacademy.common.DrawingContext;
-import com.nhnacademy.common.GraphicsContextAdapter;
-import com.nhnacademy.common.MovableBall;
-import com.nhnacademy.common.Point;
-import com.nhnacademy.common.Vector2D;
+import com.nhnacademy.common.world.Ball;
+import com.nhnacademy.common.world.BoundedBall;
+import com.nhnacademy.common.world.BoundedWorld;
+import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.render.GraphicsContextAdapter;
+import com.nhnacademy.common.world.MovableBall;
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
 import java.util.Random;
 import javafx.application.Application;
 import javafx.geometry.Insets;

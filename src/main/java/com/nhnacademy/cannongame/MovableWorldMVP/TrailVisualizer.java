@@ -1,9 +1,9 @@
 package com.nhnacademy.cannongame.MovableWorldMVP;
 
-import com.nhnacademy.common.Ball;
-import com.nhnacademy.common.MovableBall;
-import com.nhnacademy.common.Point;
-import com.nhnacademy.common.World;
+import com.nhnacademy.common.world.Ball;
+import com.nhnacademy.common.world.MovableBall;
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.world.World;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;

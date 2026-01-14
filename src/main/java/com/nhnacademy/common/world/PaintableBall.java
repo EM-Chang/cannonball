@@ -1,8 +1,9 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.world;
 
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.render.DrawingContext;
 import javafx.scene.paint.Color;
 import lombok.Getter;
-import lombok.Setter;
 
 public class PaintableBall extends Ball {
     @Getter

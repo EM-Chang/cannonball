@@ -42,10 +42,24 @@
 - Default constructor creates a zero vector.
 - add(...) and subtract(...) return expected results.
 - multiply(...) scales the vector correctly.
+- divide(...) scales the vector correctly and rejects zero.
 - magnitude() returns the expected length.
 - normalize() returns a unit vector and keeps zero vector unchanged.
 - dot(...) returns the expected value.
+- cross(...) returns the expected value.
+- angle(...) returns expected radians.
+- rotate(...) returns expected rotated vectors.
+- fromPolar(...) creates expected vectors.
 - Operations do not mutate the original vector.
+
+## com.nhnacademy.common.Vector2DExtendedTest
+- Vector creation and static factories behave correctly.
+- fromPolar(...) creates expected vectors.
+- add/subtract/multiply/divide produce expected components.
+- magnitude/angle/normalize return expected results.
+- dot/cross and distance/projection are correct.
+- rotate(...) handles 90/180 degrees.
+- equals/hashCode/toString behave as expected.
 
 ## com.nhnacademy.common.MovableWorldTest
 - MovableWorld is a World and stores width/height.
@@ -80,3 +94,30 @@
 
 ## com.nhnacademy.common.WallCollisionTest
 - checkWallCollision(...) returns null for no collision, then LEFT for left boundary.
+
+## com.nhnacademy.common.BoundsTest
+- RectangleBounds and CircleBounds store coordinates correctly.
+- contains(...) and intersects(...) return expected results.
+- Invalid sizes are rejected.
+
+## com.nhnacademy.common.BoundsFactoryTest
+- Factory creates CircleBounds and RectangleBounds with expected values.
+- Factory method pattern supports polymorphic use.
+- Invalid parameters are rejected.
+- Direct vs factory creation is consistent.
+
+## com.nhnacademy.common.AbstractBallTest
+- AbstractBall is abstract and stores center/radius.
+- Template method calls performUpdate and updates position.
+- Velocity accessors behave as expected.
+- Bounds are updated with CircleBounds.
+- Multiple updates accumulate movement.
+
+## com.nhnacademy.common.AbstractTypeTest
+- Vector operations, bounds containment, and AbstractBall update flow work together.
+
+## com.nhnacademy.common.BallFactoryTest
+- SimpleBallFactory creates SimpleMovableBall.
+- BoundedBallFactory creates BoundedBall.
+- createRandomBalls returns correct count within bounds.
+- Polymorphic factory usage works.

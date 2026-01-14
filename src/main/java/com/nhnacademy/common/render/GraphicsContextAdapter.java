@@ -1,4 +1,4 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.render;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Paint;

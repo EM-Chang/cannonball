@@ -1,5 +1,6 @@
 package com.nhnacademy.common;
 
+import com.nhnacademy.common.geometry.Point;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Method;

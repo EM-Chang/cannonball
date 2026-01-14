@@ -1,5 +1,13 @@
 package com.nhnacademy.common;
 
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
+import com.nhnacademy.common.world.Ball;
+import com.nhnacademy.common.world.BoundedBall;
+import com.nhnacademy.common.world.BoundedWorld;
+import com.nhnacademy.common.world.MovableBall;
+import com.nhnacademy.common.world.MovableWorld;
+import com.nhnacademy.common.world.World;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;
 

@@ -1,9 +1,9 @@
 package com.nhnacademy.cannongame.MovableWorldMVP;
 
-import com.nhnacademy.common.Ball;
-import com.nhnacademy.common.MovableBall;
-import com.nhnacademy.common.MovableWorld;
-import com.nhnacademy.common.Vector2D;
+import com.nhnacademy.common.world.Ball;
+import com.nhnacademy.common.world.MovableBall;
+import com.nhnacademy.common.world.MovableWorld;
+import com.nhnacademy.common.geometry.Vector2D;
 
 public class PhysicsEngine {
     private final double gravity;

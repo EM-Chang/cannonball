@@ -1,5 +1,7 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.world;
 
+import com.nhnacademy.common.physics.BallCollision;
+import com.nhnacademy.common.physics.CollisionDetector;
 import java.util.List;
 
 public class BoundedWorld extends MovableWorld {
@@ -20,17 +22,16 @@ public class BoundedWorld extends MovableWorld {
         super.update(deltaTime);
 
         List<Ball> balls = getBalls();
-        resolveWallCollisions(balls);
-        resolveBallCollisions(balls);
-        resolveWallCollisions(balls);
+        resolveWallCollisions(balls); // WallCol
+        resolveBallCollisions(balls); // BallCol
+        resolveWallCollisions(balls); // WallCol one more
     }
 
     private void resolveWallCollisions(List<Ball> balls) {
         for (Ball ball : balls) {
             if (ball instanceof BoundedBall) {
-                CollisionDetector.WallCollision collision =
-                        CollisionDetector.checkWallCollision((BoundedBall) ball,
-                                0, 0, getWidth(), getHeight());
+                CollisionDetector.WallCollision collision = CollisionDetector.checkWallCollision((BoundedBall) ball,
+                        0, 0, getWidth(), getHeight());
                 if (collision != null) {
                     CollisionDetector.resolveWallCollision((BoundedBall) ball, collision);
                 }

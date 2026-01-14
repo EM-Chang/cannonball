@@ -1,5 +1,6 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.world;
 
+import com.nhnacademy.common.geometry.Point;
 import lombok.Getter;
 
 @Getter

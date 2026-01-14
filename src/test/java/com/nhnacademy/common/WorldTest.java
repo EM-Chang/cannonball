@@ -1,5 +1,7 @@
 package com.nhnacademy.common;
 
+import com.nhnacademy.common.world.Ball;
+import com.nhnacademy.common.world.World;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

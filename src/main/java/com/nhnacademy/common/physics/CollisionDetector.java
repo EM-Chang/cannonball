@@ -1,5 +1,8 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.physics;
 
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
+import com.nhnacademy.common.world.BoundedBall;
 public final class CollisionDetector {
     public enum Wall {
         LEFT,

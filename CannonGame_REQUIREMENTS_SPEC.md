@@ -35,6 +35,7 @@ Learn the core concepts of object-oriented programming and gain practical game d
 | **Reflection** | Reverse velocity direction on wall collision |
 | **Boundary Check** | Check all four boundaries (top/bottom/left/right) |
 | **move(...)** | Move by velocity, keep outline within bounds (center adjusted by radius), reflect velocity on collisions |
+| **createBalls(...)** | Create multiple bounded balls within world bounds (valid size, non-overlapping optional) |
 
 ### 2.4 Box
 | Item | Requirement |

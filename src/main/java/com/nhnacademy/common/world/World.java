@@ -1,5 +1,7 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.world;
 
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.render.DrawingContext;
 import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;

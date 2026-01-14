@@ -1,5 +1,7 @@
 package com.nhnacademy.common;
 
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.world.Ball;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;

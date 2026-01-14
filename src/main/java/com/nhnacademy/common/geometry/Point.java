@@ -1,4 +1,4 @@
-package com.nhnacademy.common;
+package com.nhnacademy.common.geometry;
 
 import lombok.Getter;
 

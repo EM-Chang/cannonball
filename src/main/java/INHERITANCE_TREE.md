@@ -1,19 +1,35 @@
 # Inheritance Tree
 
-## com.nhnacademy.common.Ball
+## com.nhnacademy.common.world.Ball
 ```
 Ball
-└─ PaintableBall (com.nhnacademy.common.PaintableBall)
-   ├─ MovableBall (com.nhnacademy.common.MovableBall)
-   │  └─ BoundedBall (com.nhnacademy.common.BoundedBall)
-   └─ MovableBallV2 (com.nhnacademy.common.MovableBallV2)
+└─ PaintableBall (com.nhnacademy.common.world.PaintableBall)
+   ├─ MovableBall (com.nhnacademy.common.world.MovableBall)
+   │  └─ BoundedBall (com.nhnacademy.common.world.BoundedBall)
+   └─ MovableBallV2 (com.nhnacademy.common.world.MovableBallV2)
+
+AbstractBall
+└─ SimpleMovableBall (com.nhnacademy.common.world.SimpleMovableBall)
 ```
 
-## com.nhnacademy.common.World
+## com.nhnacademy.common.geometry.Vector
+```
+Vector
+└─ Vector2D (com.nhnacademy.common.geometry.Vector2D)
+```
+
+## com.nhnacademy.common.geometry.Bounds
+```
+Bounds
+├─ CircleBounds (com.nhnacademy.common.geometry.CircleBounds)
+└─ RectangleBounds (com.nhnacademy.common.geometry.RectangleBounds)
+```
+
+## com.nhnacademy.common.world.World
 ```
 World
-└─ MovableWorld (com.nhnacademy.common.MovableWorld)
-   └─ BoundedWorld (com.nhnacademy.common.BoundedWorld)
+└─ MovableWorld (com.nhnacademy.common.world.MovableWorld)
+   └─ BoundedWorld (com.nhnacademy.common.world.BoundedWorld)
 ```
 
 ## javafx.application.Application

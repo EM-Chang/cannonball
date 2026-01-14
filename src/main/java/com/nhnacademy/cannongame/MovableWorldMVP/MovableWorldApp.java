@@ -1,8 +1,8 @@
 package com.nhnacademy.cannongame.MovableWorldMVP;
 
-import com.nhnacademy.common.DrawingContext;
-import com.nhnacademy.common.GraphicsContextAdapter;
-import com.nhnacademy.common.MovableWorld;
+import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.render.GraphicsContextAdapter;
+import com.nhnacademy.common.world.MovableWorld;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;

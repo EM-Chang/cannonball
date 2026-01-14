@@ -1,7 +1,7 @@
 package com.nhnacademy.cannongame.MovableWorldMVP;
 
-import com.nhnacademy.common.DrawingContext;
-import com.nhnacademy.common.MovableWorld;
+import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.world.MovableWorld;
 import javafx.animation.AnimationTimer;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;

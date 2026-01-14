@@ -1,9 +1,9 @@
 package com.nhnacademy.cannongame.SmallDemo;
 
-import com.nhnacademy.common.DrawingContext;
-import com.nhnacademy.common.GraphicsContextAdapter;
-import com.nhnacademy.common.PaintableBall;
-import com.nhnacademy.common.World;
+import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.render.GraphicsContextAdapter;
+import com.nhnacademy.common.world.PaintableBall;
+import com.nhnacademy.common.world.World;
 import java.util.Random;
 import javafx.application.Application;
 import javafx.scene.Scene;
