@@ -12,6 +12,17 @@ AbstractBall
 └─ SimpleMovableBall (com.nhnacademy.common.world.SimpleMovableBall)
 ```
 
+## com.nhnacademy.common.behaviorcontracts.Boundable
+```
+Boundable
+└─ Collidable (com.nhnacademy.common.behaviorcontracts.Collidable)
+```
+
+## com.nhnacademy.common.behaviorcontracts.CollisionAction
+```
+CollisionAction (enum)
+```
+
 ## com.nhnacademy.common.geometry.Vector
 ```
 Vector
@@ -30,6 +41,12 @@ Bounds
 World
 └─ MovableWorld (com.nhnacademy.common.world.MovableWorld)
    └─ BoundedWorld (com.nhnacademy.common.world.BoundedWorld)
+```
+
+## com.nhnacademy.common.world.Box
+```
+Box
+└─ MovableBox (com.nhnacademy.common.world.MovableBox)
 ```
 
 ## javafx.application.Application

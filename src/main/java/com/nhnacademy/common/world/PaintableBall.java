@@ -52,4 +52,12 @@ public class PaintableBall extends Ball {
         gc.fillOval(left, top, diameter, diameter);
         gc.strokeOval(left, top, diameter, diameter);
     }
+
+    @Override
+    public void paint(DrawingContext gc) {
+        if (gc == null) {
+            throw new IllegalArgumentException("graphicsContext must not be null");
+        }
+        draw(gc);
+    }
 }

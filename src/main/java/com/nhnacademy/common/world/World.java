@@ -61,9 +61,7 @@ public class World {
         }
         gc.clearRect(0, 0, width, height);
         for (Ball ball : balls) {
-            if (ball instanceof PaintableBall) {
-                ((PaintableBall) ball).draw(gc);
-            }
+            ball.paint(gc);
         }
     }
 

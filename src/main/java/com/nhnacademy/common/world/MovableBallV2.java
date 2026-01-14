@@ -16,6 +16,9 @@ public class MovableBallV2 extends PaintableBall {
 
     // 힘 적용 (F = ma, a = F/m)
     public void applyForce(Vector2D force) {
+        if (force == null) {
+            throw new IllegalArgumentException("force must not be null");
+        }
         // 질량을 반지름에 비례한다고 가정 (간단화)
         double mass = getRadius();
         Vector2D acc = force.multiply(1.0 / mass);

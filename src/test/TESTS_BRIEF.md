@@ -121,3 +121,12 @@
 - BoundedBallFactory creates BoundedBall.
 - createRandomBalls returns correct count within bounds.
 - Polymorphic factory usage works.
+
+## com.nhnacademy.common.PaintableTest
+- Ball and Box implement Paintable.
+- Paintable objects can be managed polymorphically in a list.
+
+## com.nhnacademy.common.MovableTest
+- Ball implements Movable.
+- Velocity setters/getters work.
+- move(...) updates position based on velocity.

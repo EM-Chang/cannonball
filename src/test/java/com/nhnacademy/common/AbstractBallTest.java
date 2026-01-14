@@ -129,11 +129,11 @@ public class AbstractBallTest {
             isAfterCalledMissing = false;
         }
 
-        void setVelocity(Vector2D velocity) {
+        public void setVelocity(Vector2D velocity) {
             this.velocity = velocity;
         }
 
-        Vector2D getVelocity() {
+        public Vector2D getVelocity() {
             return velocity;
         }
 

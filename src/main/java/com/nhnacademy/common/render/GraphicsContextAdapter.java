@@ -29,6 +29,11 @@ public class GraphicsContextAdapter implements DrawingContext {
     }
 
     @Override
+    public void fillRect(double x, double y, double width, double height) {
+        graphicsContext.fillRect(x, y, width, height);
+    }
+
+    @Override
     public void fillOval(double x, double y, double width, double height) {
         graphicsContext.fillOval(x, y, width, height);
     }
@@ -36,5 +41,15 @@ public class GraphicsContextAdapter implements DrawingContext {
     @Override
     public void strokeOval(double x, double y, double width, double height) {
         graphicsContext.strokeOval(x, y, width, height);
+    }
+
+    @Override
+    public void fillPolygon(double[] xPoints, double[] yPoints, int nPoints) {
+        graphicsContext.fillPolygon(xPoints, yPoints, nPoints);
+    }
+
+    @Override
+    public void strokePolygon(double[] xPoints, double[] yPoints, int nPoints) {
+        graphicsContext.strokePolygon(xPoints, yPoints, nPoints);
     }
 }

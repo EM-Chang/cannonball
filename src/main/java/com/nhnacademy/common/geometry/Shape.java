@@ -19,11 +19,20 @@ public abstract class Shape {
 
     // 구체 메서드 - 구현 있음
     public void moveTo(Point newPosition) {
+        if (newPosition == null) {
+            throw new IllegalArgumentException("newPosition must not be null");
+        }
         this.position = newPosition;
     }
 
     // 구체 메서드 - 구현 있음
     public void moveBy(Vector2D delta) {
+        if (delta == null) {
+            throw new IllegalArgumentException("delta must not be null");
+        }
+        if (position == null) {
+            throw new IllegalStateException("position must be initialized before moveBy");
+        }
         this.position = new Point(
                 position.getX() + delta.getX(),
                 position.getY() + delta.getY()
