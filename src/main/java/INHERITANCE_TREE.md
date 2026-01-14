@@ -20,10 +20,10 @@ World
 ```
 Application
 ├─ AdvancedCollisionApp (com.nhnacademy.cannongame.BoundedWorldMVP.AdvancedCollisionApp)
-├─ BallWorldApp (com.nhnacademy.cannongame.Demo.BallWorldApp)
+├─ BallWorldDemo (com.nhnacademy.cannongame.Demo.BallWorldDemo)
 ├─ BoundedWorldApp (com.nhnacademy.cannongame.BoundedWorldMVP.BoundedWorldApp)
 ├─ CollisionVisualDemo (com.nhnacademy.cannongame.Demo.CollisionVisualDemo)
-├─ GameApp (com.nhnacademy.cannongame.Demo.GameApp)
+├─ SingleBallDemo (com.nhnacademy.cannongame.Demo.SingleBallDemo)
 ├─ MovableWorldApp (com.nhnacademy.cannongame.MovableWorldMVP.MovableWorldApp)
 ├─ PaintableBallDrawDemo (com.nhnacademy.cannongame.Demo.PaintableBallDrawDemo)
 └─ WorldDrawDemo (com.nhnacademy.cannongame.Demo.WorldDrawDemo)

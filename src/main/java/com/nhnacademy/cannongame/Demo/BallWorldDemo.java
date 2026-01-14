@@ -16,7 +16,7 @@ import javafx.stage.Stage;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class BallWorldApp extends Application {
+public class BallWorldDemo extends Application {
     private static final int WORLD_WIDTH = 800;
     private static final int WORLD_HEIGHT = 600;
     private static final int INITIAL_BALL_COUNT = 5;
@@ -29,6 +29,10 @@ public class BallWorldApp extends Application {
     private final Random random = new Random();
     private World world;
     private DrawingContext drawingContext;
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 
     @Override
     public void start(Stage stage) {
@@ -44,15 +48,11 @@ public class BallWorldApp extends Application {
 
         Pane root = new Pane(canvas);
         Scene scene = new Scene(root);
-        stage.setTitle("BallWorldApp");
+        stage.setTitle("BallWorldDemo");
         stage.setScene(scene);
         stage.show();
 
         draw();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 
     private void createRandomBalls(int count) {

@@ -10,8 +10,14 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class PaintableBallDrawDemo extends Application {
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 
     @Override
     public void start(Stage stage) {
@@ -38,4 +44,5 @@ public class PaintableBallDrawDemo extends Application {
         stage.setScene(scene);
         stage.show();
     }
+
 }

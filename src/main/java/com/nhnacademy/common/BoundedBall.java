@@ -61,8 +61,8 @@ public class BoundedBall extends MovableBall {
     }
 
     private void setDefaultBounds() {
-        this.boundaryMinX = Double.MIN_VALUE;
-        this.boundaryMinY = Double.MIN_VALUE;
+        this.boundaryMinX = 0;
+        this.boundaryMinY = 0;
         this.boundaryMaxX = Double.MAX_VALUE;
         this.boundaryMaxY = Double.MAX_VALUE;
     }

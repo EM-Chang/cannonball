@@ -1,6 +1,7 @@
 package com.nhnacademy.common;
 
 import lombok.Getter;
+
 @Getter
 public class Ball {
     private Point center; // Immutable -> Do not try to change x/y inside.
@@ -37,7 +38,7 @@ public class Ball {
             return false;
         }
         double distance = center.distanceTo(other.getCenter());
-        return distance <= (this.radius + other.radius);
+        return distance < (this.radius + other.radius);
     }
 
     public double getArea() {
