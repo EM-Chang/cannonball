@@ -1,6 +1,7 @@
 package com.nhnacademy.games.cannonPlay;
 
 import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Cannon;
@@ -52,6 +53,7 @@ public class CannonGame extends Application {
     private Label angleLabel;
     private Label statusLabel;
     private ComboBox<CannonGameWorld.GameMode> modeComboBox;
+    private boolean suppressModeChange;
 
     public static void main(String[] args) {
         launch(args);
@@ -141,6 +143,30 @@ public class CannonGame extends Application {
         return world;
     }
 
+    public void loadLevel(Level level) {
+        if (world == null || level == null) {
+            return;
+        }
+        world.loadLevel(level);
+        if (modeComboBox != null) {
+            suppressModeChange = true;
+            modeComboBox.setValue(level.getGameMode());
+            suppressModeChange = false;
+        }
+        if (powerSlider != null && world.getCannon() != null) {
+            powerSlider.setValue(world.getCannon().getPower());
+        }
+        updateAngleLabel();
+        updateStatusLabel();
+    }
+
+    public void startDefaultLevel() {
+        if (world == null) {
+            return;
+        }
+        loadLevel(createDefaultLevel(getSelectedMode()));
+    }
+
     public void attachInputHandlers(Scene scene) {
         setupInputHandlers(scene);
     }
@@ -149,7 +175,7 @@ public class CannonGame extends Application {
         canvas.setOnMousePressed(event -> world.getCannon().startCharging());
         canvas.setOnMouseReleased(event -> {
             world.getCannon().stopCharging();
-            world.fire();
+            fireWithWindCompensation();
         });
         canvas.setOnMouseMoved(event -> {
             Cannon cannon = world.getCannon();
@@ -170,6 +196,9 @@ public class CannonGame extends Application {
         modeComboBox.getItems().addAll(CannonGameWorld.GameMode.values());
         modeComboBox.setValue(CannonGameWorld.GameMode.CLASSIC);
         modeComboBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (suppressModeChange) {
+                return;
+            }
             if (newVal != null && world != null) {
                 world.loadLevel(createDefaultLevel(newVal));
                 updateAngleLabel();
@@ -186,7 +215,7 @@ public class CannonGame extends Application {
         angleLabel = new Label("Angle: 0 deg");
         statusLabel = new Label("Status: Playing");
         Button fireButton = new Button("Fire");
-        fireButton.setOnAction(event -> world.fire());
+        fireButton.setOnAction(event -> fireWithWindCompensation());
 
         HBox panel = new HBox(10,
                 new Label("Mode"), modeComboBox,
@@ -207,7 +236,7 @@ public class CannonGame extends Application {
             case DOWN -> cannon.adjustAngle(ANGLE_STEP);
             case LEFT -> cannon.setPower(cannon.getPower() - POWER_STEP);
             case RIGHT -> cannon.setPower(cannon.getPower() + POWER_STEP);
-            case SPACE -> world.fire();
+            case SPACE -> fireWithWindCompensation();
             case ESCAPE -> paused = !paused;
             default -> {
                 // no-op
@@ -231,6 +260,7 @@ public class CannonGame extends Application {
             drawingContext.fillRect(0, 0, viewWidth, viewHeight);
             world.render(drawingContext);
             renderStatusOverlay();
+            renderWindIndicator();
         }));
         gameLoop.setCycleCount(Timeline.INDEFINITE);
     }
@@ -255,6 +285,108 @@ public class CannonGame extends Application {
         drawingContext.setTextAlign(TextAlignment.CENTER);
         drawingContext.fillText("PAUSED", viewWidth / 2.0, viewHeight / 2.0);
         drawingContext.setTextAlign(TextAlignment.LEFT);
+    }
+
+    private void renderWindIndicator() {
+        if (world == null) {
+            return;
+        }
+        double speed = world.getWind().getWindVelocity().magnitude();
+        boolean enabled = world.isWindEnabled() && speed > 0;
+
+        double originX = 60;
+        double originY = 70;
+        drawingContext.setFont(Font.font(12));
+        drawingContext.setFill(Color.WHITE);
+        drawingContext.setTextAlign(TextAlignment.LEFT);
+        drawingContext.fillText(enabled ? "Wind" : "Wind: off", 10, 40);
+
+        if (!enabled) {
+            return;
+        }
+
+        double angle = Math.atan2(world.getWind().getWindVelocity().getY(),
+                world.getWind().getWindVelocity().getX());
+        double length = 30;
+        double endX = originX + (Math.cos(angle) * length);
+        double endY = originY + (Math.sin(angle) * length);
+        drawingContext.setStroke(Color.WHITE);
+        drawingContext.strokeLine(originX, originY, endX, endY);
+
+        double headAngle = Math.toRadians(20);
+        double headLength = 8;
+        double leftX = endX - Math.cos(angle - headAngle) * headLength;
+        double leftY = endY - Math.sin(angle - headAngle) * headLength;
+        double rightX = endX - Math.cos(angle + headAngle) * headLength;
+        double rightY = endY - Math.sin(angle + headAngle) * headLength;
+        drawingContext.strokeLine(endX, endY, leftX, leftY);
+        drawingContext.strokeLine(endX, endY, rightX, rightY);
+
+        double angleDeg = Math.toDegrees(angle);
+        if (angleDeg < 0) {
+            angleDeg += 360;
+        }
+        drawingContext.fillText(String.format("Speed: %.1f", speed), 10, 56);
+        double cannonAngleDeg = Math.toDegrees(world.getCannon().getAngle());
+        double relativeAngle = angleDeg - cannonAngleDeg;
+        while (relativeAngle > 180) {
+            relativeAngle -= 360;
+        }
+        while (relativeAngle < -180) {
+            relativeAngle += 360;
+        }
+        drawingContext.fillText(String.format("Angle: %.0f°", angleDeg), 10, 72);
+        drawingContext.fillText(String.format("Angle vs Cannon: %.0f°", relativeAngle), 10, 88);
+    }
+
+    private void fireWithWindCompensation() {
+        if (world == null || world.getCannon() == null) {
+            return;
+        }
+        Cannon cannon = world.getCannon();
+        double originalAngle = cannon.getAngle();
+        double delta = computeWindCompensationAngle();
+        if (delta != 0) {
+            cannon.setAngle(originalAngle + delta);
+        }
+        world.fire();
+        if (delta != 0) {
+            cannon.setAngle(originalAngle);
+        }
+        updateAngleLabel();
+    }
+
+    private double computeWindCompensationAngle() {
+        if (world == null || !world.isWindEnabled()) {
+            return 0;
+        }
+        Vector2D wind = world.getWind().getWindVelocity();
+        double speed = wind.magnitude();
+        if (speed <= 0) {
+            return 0;
+        }
+        double windAngle = Math.atan2(wind.getY(), wind.getX());
+        double cannonAngle = world.getCannon().getAngle();
+        double diff = normalizeAngle(windAngle - cannonAngle);
+        double maxAdjust = Math.toRadians(10);
+        double scale = Math.min(1.0, speed / 500.0);
+        double adjust = -diff * 0.2 * scale;
+        if (adjust > maxAdjust) {
+            adjust = maxAdjust;
+        } else if (adjust < -maxAdjust) {
+            adjust = -maxAdjust;
+        }
+        return adjust;
+    }
+
+    private double normalizeAngle(double angle) {
+        while (angle > Math.PI) {
+            angle -= Math.PI * 2;
+        }
+        while (angle < -Math.PI) {
+            angle += Math.PI * 2;
+        }
+        return angle;
     }
 
     private CannonGameWorld.GameMode getSelectedMode() {

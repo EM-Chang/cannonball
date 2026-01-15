@@ -16,13 +16,13 @@ public class PhysicsWorld {
 
     private final Gravity gravity = new Gravity(DEFAULT_GRAVITY, new Vector2D(0, 1));
     private final Wind wind = new Wind(Vector2D.zero(), 0);
-    private final Friction friction =
-            new Friction(DEFAULT_STATIC_FRICTION, DEFAULT_KINETIC_FRICTION, DEFAULT_FRICTION_THRESHOLD);
+    private final SurfaceFriction surfaceFriction =
+            new SurfaceFriction(DEFAULT_STATIC_FRICTION, DEFAULT_KINETIC_FRICTION, DEFAULT_FRICTION_THRESHOLD);
     private final AirResistance airResistance = new AirResistance(DEFAULT_DRAG_COEFFICIENT);
 
     private boolean gravityEnabled = true;
     private boolean windEnabled = false;
-    private boolean frictionEnabled = true;
+    private boolean surfaceFrictionEnabled = true;
     private boolean airResistanceEnabled = true;
 
     public void addObject(PhysicsObject object) {
@@ -41,8 +41,8 @@ public class PhysicsWorld {
             if (windEnabled) {
                 wind.apply(object, deltaTime);
             }
-            if (frictionEnabled) {
-                friction.apply(object, deltaTime);
+            if (surfaceFrictionEnabled) {
+                surfaceFriction.apply(object, deltaTime);
             }
             if (airResistanceEnabled) {
                 airResistance.apply(object, deltaTime);
@@ -63,8 +63,12 @@ public class PhysicsWorld {
         return wind;
     }
 
-    public Friction getFriction() {
-        return friction;
+    public SurfaceFriction getSurfaceFriction() {
+        return surfaceFriction;
+    }
+
+    public AirResistance getAirResistance() {
+        return airResistance;
     }
 
     public boolean isGravityEnabled() {
@@ -83,12 +87,12 @@ public class PhysicsWorld {
         this.windEnabled = windEnabled;
     }
 
-    public boolean isFrictionEnabled() {
-        return frictionEnabled;
+    public boolean isSurfaceFrictionEnabled() {
+        return surfaceFrictionEnabled;
     }
 
-    public void setFrictionEnabled(boolean frictionEnabled) {
-        this.frictionEnabled = frictionEnabled;
+    public void setSurfaceFrictionEnabled(boolean surfaceFrictionEnabled) {
+        this.surfaceFrictionEnabled = surfaceFrictionEnabled;
     }
 
     public boolean isAirResistanceEnabled() {

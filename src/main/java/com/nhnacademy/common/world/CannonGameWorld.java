@@ -251,7 +251,7 @@ public class CannonGameWorld extends PhysicsWorld {
     }
 
     private void configureProjectilePhysics() {
-        setFrictionEnabled(false);
+        setSurfaceFrictionEnabled(false);
         setAirResistanceEnabled(false);
     }
 

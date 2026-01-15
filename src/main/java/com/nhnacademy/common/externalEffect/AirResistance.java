@@ -6,9 +6,13 @@ import com.nhnacademy.common.world.entityForWorld.Ball;
 public class AirResistance implements Force {
     private static final double AIR_DENSITY = 1.2;
 
-    private final double dragCoefficient;
+    private double dragCoefficient;
 
     public AirResistance(double dragCoefficient) {
+        setDragCoefficient(dragCoefficient);
+    }
+
+    public void setDragCoefficient(double dragCoefficient) {
         if (dragCoefficient < 0) {
             throw new IllegalArgumentException("dragCoefficient must be >= 0");
         }

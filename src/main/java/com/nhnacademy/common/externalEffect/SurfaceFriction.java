@@ -2,21 +2,32 @@ package com.nhnacademy.common.externalEffect;
 
 import com.nhnacademy.common.geometry.Vector2D;
 
-public class Friction implements Force {
-    private final double staticCoefficient;
-    private final double kineticCoefficient;
+public class SurfaceFriction implements Force {
+    private double staticCoefficient;
+    private double kineticCoefficient;
     private final double threshold;
 
-    public Friction(double staticCoefficient, double kineticCoefficient, double threshold) {
-        if (staticCoefficient < 0 || kineticCoefficient < 0) {
-            throw new IllegalArgumentException("coefficients must be >= 0");
-        }
+    public SurfaceFriction(double staticCoefficient, double kineticCoefficient, double threshold) {
+        setStaticCoefficient(staticCoefficient);
+        setKineticCoefficient(kineticCoefficient);
         if (threshold < 0) {
             throw new IllegalArgumentException("threshold must be >= 0");
         }
-        this.staticCoefficient = staticCoefficient;
-        this.kineticCoefficient = kineticCoefficient;
         this.threshold = threshold;
+    }
+
+    public void setStaticCoefficient(double staticCoefficient) {
+        if (staticCoefficient < 0) {
+            throw new IllegalArgumentException("staticCoefficient must be >= 0");
+        }
+        this.staticCoefficient = staticCoefficient;
+    }
+
+    public void setKineticCoefficient(double kineticCoefficient) {
+        if (kineticCoefficient < 0) {
+            throw new IllegalArgumentException("kineticCoefficient must be >= 0");
+        }
+        this.kineticCoefficient = kineticCoefficient;
     }
 
     @Override
