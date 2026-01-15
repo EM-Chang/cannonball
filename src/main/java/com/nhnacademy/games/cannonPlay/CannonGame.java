@@ -55,10 +55,6 @@ public class CannonGame extends Application {
     private ComboBox<CannonGameWorld.GameMode> modeComboBox;
     private boolean suppressModeChange;
 
-    public static void main(String[] args) {
-        launch(args);
-    }
-
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;

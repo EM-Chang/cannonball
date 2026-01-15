@@ -1,7 +1,7 @@
 package com.nhnacademy.common.externalEffect;
 
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.Balls.Ball;
 
 public class AirResistance implements Force {
     private static final double AIR_DENSITY = 1.2;

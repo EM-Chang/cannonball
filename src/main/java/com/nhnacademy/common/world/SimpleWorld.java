@@ -7,7 +7,7 @@ import com.nhnacademy.common.behaviorcontracts.Paintable;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
-import com.nhnacademy.common.world.entityForWorld.Box;
+import com.nhnacademy.common.world.Balls.Box;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.canvas.GraphicsContext;

@@ -4,7 +4,7 @@ import com.nhnacademy.common.externalEffect.Gravity;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Cannon;
 import com.nhnacademy.common.world.CannonGameWorld;
-import com.nhnacademy.common.world.entityForWorld.Projectile;
+import com.nhnacademy.common.world.Balls.Projectile;
 import com.nhnacademy.common.world.ProjectileType;
 import com.nhnacademy.common.world.staticForWorld.Target;
 import com.nhnacademy.common.world.TargetType;

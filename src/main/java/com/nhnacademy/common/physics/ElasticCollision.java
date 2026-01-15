@@ -2,7 +2,7 @@ package com.nhnacademy.common.physics;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.entityForWorld.PhysicsBall;
+import com.nhnacademy.common.world.Balls.PhysicsBall;
 
 public class ElasticCollision {
     private ElasticCollision() {

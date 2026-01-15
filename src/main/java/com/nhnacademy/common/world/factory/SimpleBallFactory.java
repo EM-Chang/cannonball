@@ -1,8 +1,8 @@
 package com.nhnacademy.common.world.factory;
 
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.world.entityForWorld.Ball;
-import com.nhnacademy.common.world.entityForWorld.SimpleMovableBall;
+import com.nhnacademy.common.world.Balls.Ball;
+import com.nhnacademy.common.world.Balls.SimpleMovableBall;
 
 public class SimpleBallFactory extends BallFactory {
 

@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world.entityForWorld;
+package com.nhnacademy.common.world.Balls;
 
 import com.nhnacademy.common.behaviorcontracts.Collidable;
 import com.nhnacademy.common.externalEffect.PhysicsObject;

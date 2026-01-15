@@ -2,7 +2,7 @@ package com.nhnacademy.common.world.staticForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.PowerUpProvider;
 import com.nhnacademy.common.behaviorcontracts.PowerUpType;
-import com.nhnacademy.common.world.entityForWorld.PaintableBall;
+import com.nhnacademy.common.world.Balls.PaintableBall;
 import com.nhnacademy.games.breakout.BreakoutWorld;
 import java.util.ArrayList;
 import java.util.List;

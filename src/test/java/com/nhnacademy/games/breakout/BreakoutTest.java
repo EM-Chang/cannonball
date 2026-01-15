@@ -5,7 +5,7 @@ import com.nhnacademy.games.breakout.BreakoutGame.GameState;
 import com.nhnacademy.common.behaviorcontracts.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.entityForWorld.PowerUp;
+import com.nhnacademy.common.world.Balls.PowerUp;
 import com.nhnacademy.common.world.staticForWorld.SimpleBrick;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;
@@ -21,7 +21,7 @@ class BreakoutTest {
         BreakoutPaddle paddle = new BreakoutPaddle(new Point(400, 550), 100, 20, Color.BLUE, 0.1);
         world.setPaddle(paddle);
 
-        com.nhnacademy.common.world.entityForWorld.Ball ball = new com.nhnacademy.common.world.entityForWorld.Ball(450, 545, 10);
+        com.nhnacademy.common.world.Balls.Ball ball = new com.nhnacademy.common.world.Balls.Ball(450, 545, 10);
         ball.setVelocity(new Vector2D(0, 100));
         world.addBall(ball);
 
@@ -36,7 +36,7 @@ class BreakoutTest {
         SimpleBrick brick = new SimpleBrick(100, 100, 70, 20, Color.RED, 10);
         world.addBrick(brick);
 
-        com.nhnacademy.common.world.entityForWorld.Ball ball = new com.nhnacademy.common.world.entityForWorld.Ball(135, 110, 10);
+        com.nhnacademy.common.world.Balls.Ball ball = new com.nhnacademy.common.world.Balls.Ball(135, 110, 10);
         ball.setVelocity(new Vector2D(0, -100));
         world.addBall(ball);
 

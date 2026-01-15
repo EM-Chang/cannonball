@@ -10,12 +10,13 @@ module com.nhnacademy {
     exports com.nhnacademy.games.MovableWorldMVP;
     exports com.nhnacademy.games.breakout;
     exports com.nhnacademy.games.cannonPlay;
+    exports com.nhnacademy.games.GameWithInputManagerMVP;
     exports com.nhnacademy.common.behaviorcontracts;
     exports com.nhnacademy.common.geometry;
     exports com.nhnacademy.common.physics;
     exports com.nhnacademy.common.render;
     exports com.nhnacademy.common.world;
-    exports com.nhnacademy.common.world.entityForWorld;
+    exports com.nhnacademy.common.world.Balls;
     exports com.nhnacademy.common.world.staticForWorld;
     exports com.nhnacademy.common.world.factory;
     exports com.nhnacademy.common.externalEffect;

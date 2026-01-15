@@ -3,8 +3,8 @@ package com.nhnacademy.common;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.physics.BallCollision;
-import com.nhnacademy.common.world.entityForWorld.Ball;
-import com.nhnacademy.common.world.entityForWorld.MovableBall;
+import com.nhnacademy.common.world.Balls.Ball;
+import com.nhnacademy.common.world.Balls.MovableBall;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

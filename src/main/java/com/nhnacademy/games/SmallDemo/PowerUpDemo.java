@@ -6,7 +6,7 @@ import com.nhnacademy.common.behaviorcontracts.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
-import com.nhnacademy.common.world.entityForWorld.PowerUp;
+import com.nhnacademy.common.world.Balls.PowerUp;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;

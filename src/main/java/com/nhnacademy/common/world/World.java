@@ -2,7 +2,7 @@ package com.nhnacademy.common.world;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.render.DrawingContext;
-import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.Balls.Ball;
 import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;

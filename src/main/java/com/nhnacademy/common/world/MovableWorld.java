@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world;
 
-import com.nhnacademy.common.world.entityForWorld.Ball;
-import com.nhnacademy.common.world.entityForWorld.MovableBall;
+import com.nhnacademy.common.world.Balls.Ball;
+import com.nhnacademy.common.world.Balls.MovableBall;
 
 public class MovableWorld extends World {
     public MovableWorld(int width, int height) {

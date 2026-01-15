@@ -2,7 +2,7 @@ package com.nhnacademy.common;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.entityForWorld.MovableBall;
+import com.nhnacademy.common.world.Balls.MovableBall;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

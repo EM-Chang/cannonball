@@ -6,7 +6,7 @@ import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.physics.Material;
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
-import com.nhnacademy.common.world.entityForWorld.PhysicsBall;
+import com.nhnacademy.common.world.Balls.PhysicsBall;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

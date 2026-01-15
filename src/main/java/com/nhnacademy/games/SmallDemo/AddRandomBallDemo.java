@@ -2,7 +2,7 @@ package com.nhnacademy.games.SmallDemo;
 
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
-import com.nhnacademy.common.world.entityForWorld.PaintableBall;
+import com.nhnacademy.common.world.Balls.PaintableBall;
 import com.nhnacademy.common.world.World;
 import java.util.Random;
 import javafx.application.Application;

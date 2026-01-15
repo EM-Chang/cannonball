@@ -3,12 +3,12 @@ package com.nhnacademy.common;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;
-import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.factory.BallFactory;
-import com.nhnacademy.common.world.entityForWorld.BoundedBall;
+import com.nhnacademy.common.world.Balls.BoundedBall;
 import com.nhnacademy.common.world.factory.BoundedBallFactory;
 import com.nhnacademy.common.world.factory.SimpleBallFactory;
-import com.nhnacademy.common.world.entityForWorld.SimpleMovableBall;
+import com.nhnacademy.common.world.Balls.SimpleMovableBall;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

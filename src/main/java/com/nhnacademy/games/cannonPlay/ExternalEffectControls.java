@@ -85,7 +85,7 @@ public class ExternalEffectControls {
         airResistanceLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #5a4a3a;");
         materialLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #5a4a3a;");
 
-        Label angleLabel = new Label("Angle (0° is along the horizontal from the top-left origin; angles increase clockwise)");
+        Label angleLabel = new Label("Angle");
         Label strengthLabel = new Label("Strength [pixels/s]");
         angleLabel.setMinWidth(110);
         strengthLabel.setMinWidth(110);

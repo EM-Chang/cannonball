@@ -4,8 +4,8 @@ import com.nhnacademy.common.behaviorcontracts.CollisionAction;
 import com.nhnacademy.common.behaviorcontracts.Movable;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.entityForWorld.Ball;
-import com.nhnacademy.common.world.entityForWorld.Box;
+import com.nhnacademy.common.world.Balls.Ball;
+import com.nhnacademy.common.world.Balls.Box;
 import javafx.scene.paint.Color;
 
 public class BreakoutPaddle extends Box implements Movable {

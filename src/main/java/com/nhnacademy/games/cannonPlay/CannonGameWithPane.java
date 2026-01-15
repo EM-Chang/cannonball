@@ -5,6 +5,7 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -35,7 +36,11 @@ public class CannonGameWithPane extends Application {
         VBox levelPane = createLevelPane(designer, cannonGame);
         levelPane.setMinSize(PANE_WIDTH, PANE_HEIGHT);
 
-        Tab effectsTab = new Tab("Effects", effectsPane);
+        ScrollPane effectsScroll = new ScrollPane(effectsPane);
+        effectsScroll.setFitToWidth(true);
+        effectsScroll.setStyle("-fx-background-color: white;");
+
+        Tab effectsTab = new Tab("Effects", effectsScroll);
         effectsTab.setClosable(false);
         Tab levelsTab = new Tab("Levels", levelPane);
         levelsTab.setClosable(false);

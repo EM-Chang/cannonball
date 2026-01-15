@@ -1,6 +1,6 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.World;
 import org.junit.jupiter.api.Test;
 

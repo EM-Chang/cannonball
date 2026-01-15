@@ -1,19 +1,19 @@
 # Inheritance Tree
 
-## com.nhnacademy.common.world.entityForWorld.Ball
+## com.nhnacademy.common.world.Balls.Ball
 ```
 Ball
-├─ PaintableBall (com.nhnacademy.common.world.entityForWorld.PaintableBall)
-│  ├─ MovableBall (com.nhnacademy.common.world.entityForWorld.MovableBall)
-│  │  └─ BoundedBall (com.nhnacademy.common.world.entityForWorld.BoundedBall)
-│  └─ MovableBallV2 (com.nhnacademy.common.world.entityForWorld.MovableBallV2)
-├─ PhysicsBall (com.nhnacademy.common.world.entityForWorld.PhysicsBall)
-│  └─ Projectile (com.nhnacademy.common.world.entityForWorld.Projectile)
-├─ FireBall (com.nhnacademy.common.world.entityForWorld.FireBall)
-└─ PowerUp (com.nhnacademy.common.world.entityForWorld.PowerUp)
+├─ PaintableBall (com.nhnacademy.common.world.Balls.PaintableBall)
+│  ├─ MovableBall (com.nhnacademy.common.world.Balls.MovableBall)
+│  │  └─ BoundedBall (com.nhnacademy.common.world.Balls.BoundedBall)
+│  └─ MovableBallV2 (com.nhnacademy.common.world.Balls.MovableBallV2)
+├─ PhysicsBall (com.nhnacademy.common.world.Balls.PhysicsBall)
+│  └─ Projectile (com.nhnacademy.common.world.Balls.Projectile)
+├─ FireBall (com.nhnacademy.common.world.Balls.FireBall)
+└─ PowerUp (com.nhnacademy.common.world.Balls.PowerUp)
 
 AbstractBall
-└─ SimpleMovableBall (com.nhnacademy.common.world.entityForWorld.SimpleMovableBall)
+└─ SimpleMovableBall (com.nhnacademy.common.world.Balls.SimpleMovableBall)
 ```
 
 ## com.nhnacademy.common.behaviorcontracts.Boundable
@@ -40,6 +40,11 @@ Bounds
 └─ RectangleBounds (com.nhnacademy.common.geometry.RectangleBounds)
 ```
 
+## com.nhnacademy.common.geometry.Triangle
+```
+Triangle (com.nhnacademy.common.geometry.Triangle)
+```
+
 ## com.nhnacademy.common.world.World
 ```
 World
@@ -47,10 +52,10 @@ World
    └─ BoundedWorld (com.nhnacademy.common.world.BoundedWorld)
 ```
 
-## com.nhnacademy.common.world.entityForWorld.Box
+## com.nhnacademy.common.world.Balls.Box
 ```
 Box
-├─ MovableBox (com.nhnacademy.common.world.entityForWorld.MovableBox)
+├─ MovableBox (com.nhnacademy.common.world.Balls.MovableBox)
 └─ BreakoutPaddle (com.nhnacademy.games.breakout.BreakoutPaddle)
 ```
 
@@ -69,8 +74,8 @@ StaticObject
 ## com.nhnacademy.common.externalEffect.PhysicsObject
 ```
 PhysicsObject
-└─ PhysicsBall (com.nhnacademy.common.world.entityForWorld.PhysicsBall)
-   └─ Projectile (com.nhnacademy.common.world.entityForWorld.Projectile)
+└─ PhysicsBall (com.nhnacademy.common.world.Balls.PhysicsBall)
+   └─ Projectile (com.nhnacademy.common.world.Balls.Projectile)
 ```
 
 ## com.nhnacademy.common.externalEffect.PhysicsWorld
@@ -96,5 +101,7 @@ Application
 ├─ SimpleWorldApp (com.nhnacademy.games.SimpleWorldMVP.SimpleWorldApp)
 ├─ BreakoutWorldDemo (com.nhnacademy.games.breakout.BreakoutWorldDemo)
 ├─ BreakoutGame (com.nhnacademy.games.breakout.BreakoutGame)
-└─ CannonGame (com.nhnacademy.games.cannonPlay.CannonGame)
+├─ CannonGame (com.nhnacademy.games.cannonPlay.CannonGame)
+├─ CannonGameWithExternalEffectSandbox (com.nhnacademy.games.cannonPlay.CannonGameWithExternalEffectSandbox)
+└─ CannonGameWithPane (com.nhnacademy.games.cannonPlay.CannonGameWithPane)
 ```
