@@ -1,15 +1,19 @@
 # Inheritance Tree
 
-## com.nhnacademy.common.world.Ball
+## com.nhnacademy.common.world.entityForWorld.Ball
 ```
 Ball
-└─ PaintableBall (com.nhnacademy.common.world.PaintableBall)
-   ├─ MovableBall (com.nhnacademy.common.world.MovableBall)
-   │  └─ BoundedBall (com.nhnacademy.common.world.BoundedBall)
-   └─ MovableBallV2 (com.nhnacademy.common.world.MovableBallV2)
+├─ PaintableBall (com.nhnacademy.common.world.entityForWorld.PaintableBall)
+│  ├─ MovableBall (com.nhnacademy.common.world.entityForWorld.MovableBall)
+│  │  └─ BoundedBall (com.nhnacademy.common.world.entityForWorld.BoundedBall)
+│  └─ MovableBallV2 (com.nhnacademy.common.world.entityForWorld.MovableBallV2)
+├─ PhysicsBall (com.nhnacademy.common.world.entityForWorld.PhysicsBall)
+│  └─ Projectile (com.nhnacademy.common.world.entityForWorld.Projectile)
+├─ FireBall (com.nhnacademy.common.world.entityForWorld.FireBall)
+└─ PowerUp (com.nhnacademy.common.world.entityForWorld.PowerUp)
 
 AbstractBall
-└─ SimpleMovableBall (com.nhnacademy.common.world.SimpleMovableBall)
+└─ SimpleMovableBall (com.nhnacademy.common.world.entityForWorld.SimpleMovableBall)
 ```
 
 ## com.nhnacademy.common.behaviorcontracts.Boundable
@@ -43,10 +47,36 @@ World
    └─ BoundedWorld (com.nhnacademy.common.world.BoundedWorld)
 ```
 
-## com.nhnacademy.common.world.Box
+## com.nhnacademy.common.world.entityForWorld.Box
 ```
 Box
-└─ MovableBox (com.nhnacademy.common.world.MovableBox)
+├─ MovableBox (com.nhnacademy.common.world.entityForWorld.MovableBox)
+└─ BreakoutPaddle (com.nhnacademy.games.breakout.BreakoutPaddle)
+```
+
+## com.nhnacademy.common.world.staticForWorld.StaticObject
+```
+StaticObject
+├─ SimpleBrick (com.nhnacademy.common.world.staticForWorld.SimpleBrick)
+│  ├─ MultiHitBrick (com.nhnacademy.common.world.staticForWorld.MultiHitBrick)
+│  │  └─ BossBrick (com.nhnacademy.common.world.staticForWorld.BossBrick)
+│  ├─ ExplodingBrick (com.nhnacademy.common.world.staticForWorld.ExplodingBrick)
+│  └─ PowerUpBrick (com.nhnacademy.common.world.staticForWorld.PowerUpBrick)
+├─ UnbreakableBrick (com.nhnacademy.common.world.staticForWorld.UnbreakableBrick)
+└─ Target (com.nhnacademy.common.world.staticForWorld.Target)
+```
+
+## com.nhnacademy.common.externalEffect.PhysicsObject
+```
+PhysicsObject
+└─ PhysicsBall (com.nhnacademy.common.world.entityForWorld.PhysicsBall)
+   └─ Projectile (com.nhnacademy.common.world.entityForWorld.Projectile)
+```
+
+## com.nhnacademy.common.externalEffect.PhysicsWorld
+```
+PhysicsWorld
+└─ CannonGameWorld (com.nhnacademy.common.world.CannonGameWorld)
 ```
 
 ## javafx.application.Application
@@ -57,7 +87,14 @@ Application
 ├─ WorldDrawDemo (com.nhnacademy.games.SmallDemo.WorldDrawDemo)
 ├─ CollisionVisualDemo (com.nhnacademy.games.SmallDemo.CollisionVisualDemo)
 ├─ AddRandomBallDemo (com.nhnacademy.games.SmallDemo.AddRandomBallDemo)
+├─ PaddleDemo (com.nhnacademy.games.SmallDemo.PaddleDemo)
+├─ PowerUpDemo (com.nhnacademy.games.SmallDemo.PowerUpDemo)
+├─ ExternalEffectSandbox (com.nhnacademy.games.SmallDemo.ExternalEffectSandbox)
 ├─ BasicBoundedWorldApp (com.nhnacademy.games.BoundedWorldMVP.BasicBoundedWorldApp)
 ├─ MovableWorldApp (com.nhnacademy.games.MovableWorldMVP.MovableWorldApp)
-└─ AdvancedCollisionApp (com.nhnacademy.games.BoundedWorldMVP.AdvancedCollisionApp)
+├─ AdvancedCollisionApp (com.nhnacademy.games.BoundedWorldMVP.AdvancedCollisionApp)
+├─ SimpleWorldApp (com.nhnacademy.games.SimpleWorldMVP.SimpleWorldApp)
+├─ BreakoutWorldDemo (com.nhnacademy.games.breakout.BreakoutWorldDemo)
+├─ BreakoutGame (com.nhnacademy.games.breakout.BreakoutGame)
+└─ CannonGame (com.nhnacademy.games.cannonPlay.CannonGame)
 ```

@@ -6,8 +6,8 @@ import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Cannon;
 import com.nhnacademy.common.world.CannonGameWorld;
 import com.nhnacademy.common.world.Level;
-import com.nhnacademy.common.world.StaticObject;
-import com.nhnacademy.common.world.Target;
+import com.nhnacademy.common.world.staticForWorld.StaticObject;
+import com.nhnacademy.common.world.staticForWorld.Target;
 import com.nhnacademy.common.world.TargetType;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +37,9 @@ public class CannonGame extends Application {
     private static final int HEIGHT = 600;
     private static final double ANGLE_STEP = Math.toRadians(2);
     private static final double POWER_STEP = 20;
+
+    private double viewWidth = WIDTH;
+    private double viewHeight = HEIGHT;
 
     private CannonGameWorld world;
     private Stage primaryStage;
@@ -104,10 +107,22 @@ public class CannonGame extends Application {
     }
 
     private void startGame() {
+        BorderPane root = createGameRoot(WIDTH, HEIGHT);
+        Scene scene = new Scene(root, viewWidth, viewHeight);
+        attachInputHandlers(scene);
+        primaryStage.setScene(scene);
+        if (gameLoop != null) {
+            gameLoop.playFromStart();
+        }
+    }
+
+    public BorderPane createGameRoot(double width, double height) {
+        viewWidth = width;
+        viewHeight = height;
         world = new CannonGameWorld();
         world.loadLevel(createDefaultLevel(getSelectedMode()));
 
-        canvas = new Canvas(WIDTH, HEIGHT);
+        canvas = new Canvas(viewWidth, viewHeight);
         drawingContext = new GraphicsContextAdapter(canvas.getGraphicsContext2D());
 
         BorderPane root = new BorderPane();
@@ -115,12 +130,19 @@ public class CannonGame extends Application {
         root.setBottom(createControlPanel());
         root.setTop(world.createUiPanel());
 
-        Scene scene = new Scene(root, WIDTH, HEIGHT);
-        setupInputHandlers(scene);
-
-        primaryStage.setScene(scene);
         createGameLoop();
-        gameLoop.playFromStart();
+        if (gameLoop != null) {
+            gameLoop.playFromStart();
+        }
+        return root;
+    }
+
+    public CannonGameWorld getWorld() {
+        return world;
+    }
+
+    public void attachInputHandlers(Scene scene) {
+        setupInputHandlers(scene);
     }
 
     private void setupInputHandlers(Scene scene) {
@@ -206,7 +228,7 @@ public class CannonGame extends Application {
                 world.update(deltaTime);
             }
             drawingContext.setFill(Color.BLACK);
-            drawingContext.fillRect(0, 0, WIDTH, HEIGHT);
+            drawingContext.fillRect(0, 0, viewWidth, viewHeight);
             world.render(drawingContext);
             renderStatusOverlay();
         }));
@@ -231,7 +253,7 @@ public class CannonGame extends Application {
         drawingContext.setFill(Color.color(1, 1, 1, 0.8));
         drawingContext.setFont(Font.font(28));
         drawingContext.setTextAlign(TextAlignment.CENTER);
-        drawingContext.fillText("PAUSED", WIDTH / 2.0, HEIGHT / 2.0);
+        drawingContext.fillText("PAUSED", viewWidth / 2.0, viewHeight / 2.0);
         drawingContext.setTextAlign(TextAlignment.LEFT);
     }
 
@@ -240,7 +262,7 @@ public class CannonGame extends Application {
     }
 
     private Level createDefaultLevel(CannonGameWorld.GameMode mode) {
-        Cannon cannon = new Cannon(100, HEIGHT - 80);
+        Cannon cannon = new Cannon(100, viewHeight - 80);
         List<Target> targets = new ArrayList<>();
         targets.add(new Target(500, 450, 60, 40, TargetType.WOODEN));
         targets.add(new Target(600, 400, 60, 40, TargetType.STONE));

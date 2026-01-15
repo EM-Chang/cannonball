@@ -2,7 +2,7 @@ package com.nhnacademy.games.breakout;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.Ball;
+import com.nhnacademy.common.world.entityForWorld.Ball;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;
 

@@ -1,7 +1,7 @@
 package com.nhnacademy.common.externalEffect;
 
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.Ball;
+import com.nhnacademy.common.world.entityForWorld.Ball;
 
 public class Wind implements Force {
     private static final double AIR_DENSITY = 1.2;

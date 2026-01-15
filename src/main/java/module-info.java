@@ -15,5 +15,8 @@ module com.nhnacademy {
     exports com.nhnacademy.common.physics;
     exports com.nhnacademy.common.render;
     exports com.nhnacademy.common.world;
+    exports com.nhnacademy.common.world.entityForWorld;
+    exports com.nhnacademy.common.world.staticForWorld;
+    exports com.nhnacademy.common.world.factory;
     exports com.nhnacademy.common.externalEffect;
 }

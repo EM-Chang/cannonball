@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
 import com.nhnacademy.common.behaviorcontracts.PowerUpType;

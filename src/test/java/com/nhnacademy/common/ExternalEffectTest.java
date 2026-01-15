@@ -5,7 +5,7 @@ import com.nhnacademy.common.externalEffect.Gravity;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.PhysicsBall;
+import com.nhnacademy.common.world.entityForWorld.PhysicsBall;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

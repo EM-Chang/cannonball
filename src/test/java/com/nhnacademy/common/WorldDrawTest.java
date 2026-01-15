@@ -1,7 +1,7 @@
 package com.nhnacademy.common;
 
 import com.nhnacademy.common.render.DrawingContext;
-import com.nhnacademy.common.world.PaintableBall;
+import com.nhnacademy.common.world.entityForWorld.PaintableBall;
 import com.nhnacademy.common.world.World;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;

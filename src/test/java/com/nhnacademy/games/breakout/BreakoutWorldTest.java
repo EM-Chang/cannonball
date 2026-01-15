@@ -4,12 +4,12 @@ import com.nhnacademy.common.behaviorcontracts.Boundable;
 import com.nhnacademy.common.behaviorcontracts.Breakable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.Ball;
-import com.nhnacademy.common.world.ExplodingBrick;
-import com.nhnacademy.common.world.MultiHitBrick;
-import com.nhnacademy.common.world.PowerUp;
-import com.nhnacademy.common.world.PowerUpBrick;
-import com.nhnacademy.common.world.SimpleBrick;
+import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.staticForWorld.ExplodingBrick;
+import com.nhnacademy.common.world.staticForWorld.MultiHitBrick;
+import com.nhnacademy.common.world.entityForWorld.PowerUp;
+import com.nhnacademy.common.world.staticForWorld.PowerUpBrick;
+import com.nhnacademy.common.world.staticForWorld.SimpleBrick;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

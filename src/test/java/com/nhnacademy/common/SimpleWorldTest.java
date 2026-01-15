@@ -9,7 +9,7 @@ import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.render.DrawingContext;
-import com.nhnacademy.common.world.Box;
+import com.nhnacademy.common.world.entityForWorld.Box;
 import com.nhnacademy.common.world.SimpleWorld;
 import javafx.scene.paint.Color;
 import java.util.List;

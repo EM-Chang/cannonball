@@ -3,6 +3,9 @@ package com.nhnacademy.common.world;
 import com.nhnacademy.common.externalEffect.PhysicsWorld;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.world.entityForWorld.Projectile;
+import com.nhnacademy.common.world.staticForWorld.StaticObject;
+import com.nhnacademy.common.world.staticForWorld.Target;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -36,7 +39,7 @@ public class CannonGameWorld extends PhysicsWorld {
     private Label modeLabel;
 
     public CannonGameWorld() {
-        configureProjectilePhysics();
+        this(0, 0);
     }
 
     public CannonGameWorld(int width, int height) {

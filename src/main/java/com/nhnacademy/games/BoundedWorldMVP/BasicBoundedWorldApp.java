@@ -1,6 +1,6 @@
 package com.nhnacademy.games.BoundedWorldMVP;
 
-import com.nhnacademy.common.world.BoundedBall;
+import com.nhnacademy.common.world.entityForWorld.BoundedBall;
 import com.nhnacademy.common.world.BoundedWorld;
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;

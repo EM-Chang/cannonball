@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;

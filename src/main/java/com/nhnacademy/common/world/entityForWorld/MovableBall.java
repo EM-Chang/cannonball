@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
@@ -6,13 +6,11 @@ import javafx.scene.paint.Color;
 
 public class MovableBall extends PaintableBall {
     public MovableBall(Point center, double radius) {
-        super(center, radius);
-        setVelocity(new Vector2D(0, 0));
+        this(center, radius, Color.RED, Vector2D.zero());
     }
 
     public MovableBall(Point center, double radius, Color color) {
-        super(center, radius, color);
-        setVelocity(new Vector2D(0, 0));
+        this(center, radius, color, Vector2D.zero());
     }
 
     public MovableBall(Point center, double radius, Color color, Vector2D velocity) {

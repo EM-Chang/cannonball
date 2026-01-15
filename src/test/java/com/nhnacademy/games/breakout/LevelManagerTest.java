@@ -1,10 +1,10 @@
 package com.nhnacademy.games.breakout;
 
 import com.nhnacademy.common.behaviorcontracts.Breakable;
-import com.nhnacademy.common.world.ExplodingBrick;
-import com.nhnacademy.common.world.MultiHitBrick;
-import com.nhnacademy.common.world.PowerUpBrick;
-import com.nhnacademy.common.world.SimpleBrick;
+import com.nhnacademy.common.world.staticForWorld.ExplodingBrick;
+import com.nhnacademy.common.world.staticForWorld.MultiHitBrick;
+import com.nhnacademy.common.world.staticForWorld.PowerUpBrick;
+import com.nhnacademy.common.world.staticForWorld.SimpleBrick;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;

@@ -5,7 +5,7 @@ import com.nhnacademy.common.geometry.CircleBounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.SimpleMovableBall;
+import com.nhnacademy.common.world.entityForWorld.SimpleMovableBall;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

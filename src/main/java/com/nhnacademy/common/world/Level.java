@@ -1,5 +1,8 @@
 package com.nhnacademy.common.world;
 
+import com.nhnacademy.common.world.staticForWorld.StaticObject;
+import com.nhnacademy.common.world.staticForWorld.Target;
+
 import java.util.ArrayList;
 import java.util.List;
 

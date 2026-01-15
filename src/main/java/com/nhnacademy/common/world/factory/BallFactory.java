@@ -1,7 +1,9 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.factory;
 
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.entityForWorld.BoundedBall;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

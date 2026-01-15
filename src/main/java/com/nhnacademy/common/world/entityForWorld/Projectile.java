@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.Boundable;
 import com.nhnacademy.common.behaviorcontracts.Collidable;
@@ -6,6 +6,7 @@ import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.world.ProjectileType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

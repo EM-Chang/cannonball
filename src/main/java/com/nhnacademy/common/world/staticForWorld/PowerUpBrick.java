@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.staticForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.PowerUpProvider;
 import com.nhnacademy.common.behaviorcontracts.PowerUpType;

@@ -4,8 +4,8 @@ import com.nhnacademy.common.behaviorcontracts.CollisionAction;
 import com.nhnacademy.common.behaviorcontracts.Movable;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.Ball;
-import com.nhnacademy.common.world.Box;
+import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.entityForWorld.Box;
 import javafx.scene.paint.Color;
 
 public class BreakoutPaddle extends Box implements Movable {
@@ -20,9 +20,7 @@ public class BreakoutPaddle extends Box implements Movable {
                           double height,
                           Color color,
                           double speed) {
-        super(position, width, height, color, CollisionAction.BOUNCE);
-        this.targetX = position.getX() + (width / 2.0);
-        this.speed = speed;
+        this(position, width, height, color, CollisionAction.BOUNCE, speed);
     }
 
     public BreakoutPaddle(Point position,

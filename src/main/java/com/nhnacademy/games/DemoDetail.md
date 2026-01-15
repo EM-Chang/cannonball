@@ -3,6 +3,7 @@
 
 - AddRandomBallDemo.java: Random balls in a world; click to add a ball if it fits.
 - CollisionVisualDemo.java: Visualize simple collision checks between static balls.
+- ExternalEffectSandbox.java: Sandbox for PhysicsWorld; tweak forces and spawn objects.
 - PaintableBallDrawDemo.java: Draw a few colored balls on a canvas.
 - SingleBallDemo.java: Show one red ball on a canvas.
 - WorldDrawDemo.java: Draw a World with multiple paintable balls.
@@ -11,6 +12,7 @@ Call tree (between items):
 ```
 AddRandomBallDemo.java: Calls world setup, add, and draw routines for random balls.
 CollisionVisualDemo.java: Calls draw and collision checks for static balls.
+ExternalEffectSandbox.java: Calls PhysicsWorld update and renders physics objects.
 PaintableBallDrawDemo.java: Calls PaintableBall.draw for a few colored balls.
 SingleBallDemo.java: Calls GraphicsContext.fillOval to render one ball.
 WorldDrawDemo.java: Calls World.add and World.draw for multiple balls.

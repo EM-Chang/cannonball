@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.staticForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.Collidable;
 import com.nhnacademy.common.behaviorcontracts.CollisionAction;
@@ -10,7 +10,7 @@ public class UnbreakableBrick extends StaticObject implements Collidable {
     private CollisionAction collisionAction = CollisionAction.BOUNCE;
 
     public UnbreakableBrick(double x, double y, double width, double height, Color color) {
-        super(x, y, width, height, color);
+        this(new Point(x, y), width, height, color);
     }
 
     public UnbreakableBrick(Point position, double width, double height, Color color) {

@@ -4,7 +4,7 @@ import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
 import com.nhnacademy.common.behaviorcontracts.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.PowerUp;
+import com.nhnacademy.common.world.entityForWorld.PowerUp;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

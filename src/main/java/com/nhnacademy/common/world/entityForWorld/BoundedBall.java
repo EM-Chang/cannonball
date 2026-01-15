@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
@@ -12,8 +12,7 @@ public class BoundedBall extends MovableBall {
     private double boundaryMaxY;
 
     public BoundedBall(Point center, double radius, Color color, int worldWidth, int worldHeight) {
-        super(center, radius, color);
-        setDefaultBounds();
+        this(center, radius, color);
         setBounds(0, 0, worldWidth, worldHeight);
     }
 

@@ -1,7 +1,7 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.world.MultiHitBrick;
-import com.nhnacademy.common.world.SimpleBrick;
+import com.nhnacademy.common.world.staticForWorld.MultiHitBrick;
+import com.nhnacademy.common.world.staticForWorld.SimpleBrick;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;
 

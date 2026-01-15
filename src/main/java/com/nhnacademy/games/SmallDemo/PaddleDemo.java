@@ -5,7 +5,7 @@ import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
-import com.nhnacademy.common.world.PaintableBall;
+import com.nhnacademy.common.world.entityForWorld.PaintableBall;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;

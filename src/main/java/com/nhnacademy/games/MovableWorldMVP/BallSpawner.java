@@ -1,6 +1,6 @@
 package com.nhnacademy.games.MovableWorldMVP;
 
-import com.nhnacademy.common.world.MovableBall;
+import com.nhnacademy.common.world.entityForWorld.MovableBall;
 import com.nhnacademy.common.world.MovableWorld;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;

@@ -6,7 +6,7 @@ import com.nhnacademy.common.behaviorcontracts.Paintable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.Triangle;
+import com.nhnacademy.common.geometry.Triangle;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;

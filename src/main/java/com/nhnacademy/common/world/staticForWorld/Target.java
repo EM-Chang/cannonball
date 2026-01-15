@@ -1,9 +1,10 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.staticForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.Breakable;
 import com.nhnacademy.common.behaviorcontracts.Collidable;
 import com.nhnacademy.common.behaviorcontracts.CollisionAction;
 import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.world.TargetType;
 import java.util.Random;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;

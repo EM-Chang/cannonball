@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.Breakable;
 import com.nhnacademy.common.behaviorcontracts.Collidable;
@@ -12,7 +12,7 @@ public class FireBall extends Ball {
     }
 
     public FireBall(double x, double y, double radius) {
-        super(x, y, radius);
+        this(new Point(x, y), radius);
     }
 
     public void setPiercing(boolean piercing) {

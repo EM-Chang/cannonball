@@ -6,7 +6,7 @@ import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.physics.Material;
 import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
-import com.nhnacademy.common.world.PhysicsBall;
+import com.nhnacademy.common.world.entityForWorld.PhysicsBall;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -23,13 +23,17 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-public class PhysicsDemo extends Application {
+public class ExternalEffectSandbox extends Application {
     private static final int WIDTH = 800;
     private static final int HEIGHT = 600;
     private static final double BALL_MIN_RADIUS = 10;
     private static final double BALL_MAX_RADIUS = 30;
 
+    private double viewWidth = WIDTH;
+    private double viewHeight = HEIGHT;
+
     private final PhysicsWorld physicsWorld = new PhysicsWorld();
+    private PhysicsWorld controlledWorld = physicsWorld;
     private final List<PhysicsBall> balls = new ArrayList<>();
     private final Random random = new Random();
 
@@ -38,6 +42,7 @@ public class PhysicsDemo extends Application {
     private Slider windStrengthSlider;
     private ChoiceBox<Material> materialChoice;
     private DrawingContext drawingContext;
+    private boolean listenersInitialized;
 
     public static void main(String[] args) {
         launch(args);
@@ -45,7 +50,17 @@ public class PhysicsDemo extends Application {
 
     @Override
     public void start(Stage stage) {
-        Canvas canvas = new Canvas(WIDTH, HEIGHT);
+        BorderPane root = createSandboxRoot(WIDTH, HEIGHT);
+        stage.setTitle("External Effect Sandbox");
+        stage.setScene(new Scene(root, WIDTH + 260, HEIGHT));
+        stage.show();
+    }
+
+    public BorderPane createSandboxRoot(double width, double height) {
+        viewWidth = width;
+        viewHeight = height;
+        controlledWorld = physicsWorld;
+        Canvas canvas = new Canvas(viewWidth, viewHeight);
         drawingContext = new GraphicsContextAdapter(canvas.getGraphicsContext2D());
 
         BorderPane root = new BorderPane();
@@ -72,10 +87,15 @@ public class PhysicsDemo extends Application {
             }
         };
         timer.start();
+        return root;
+    }
 
-        stage.setTitle("Physics Demo");
-        stage.setScene(new Scene(root, WIDTH + 260, HEIGHT));
-        stage.show();
+    public VBox createControlsPane(PhysicsWorld targetWorld, double width) {
+        controlledWorld = targetWorld == null ? physicsWorld : targetWorld;
+        VBox controls = createControls();
+        controls.setPrefWidth(width);
+        setupListeners();
+        return controls;
     }
 
     private VBox createControls() {
@@ -103,14 +123,19 @@ public class PhysicsDemo extends Application {
         );
         controls.setPrefWidth(240);
         controls.setStyle("-fx-padding: 10;");
+        listenersInitialized = false;
         return controls;
     }
 
     private void setupListeners() {
+        if (listenersInitialized || gravitySlider == null) {
+            return;
+        }
+        listenersInitialized = true;
         gravitySlider.valueProperty().addListener((obs, oldVal, newVal) -> {
             double gravity = newVal.doubleValue();
-            physicsWorld.getGravity().setGravity(gravity);
-            physicsWorld.setGravityEnabled(gravity > 0);
+            controlledWorld.getGravity().setGravity(gravity);
+            controlledWorld.setGravityEnabled(gravity > 0);
         });
 
         windAngleSlider.valueProperty().addListener((obs, oldVal, newVal) -> updateWind());
@@ -121,8 +146,8 @@ public class PhysicsDemo extends Application {
         double angleRad = Math.toRadians(windAngleSlider.getValue());
         double speed = windStrengthSlider.getValue();
         Vector2D windVelocity = new Vector2D(Math.cos(angleRad), Math.sin(angleRad)).multiply(speed);
-        physicsWorld.getWind().setWindVelocity(windVelocity);
-        physicsWorld.setWindEnabled(speed > 0);
+        controlledWorld.getWind().setWindVelocity(windVelocity);
+        controlledWorld.setWindEnabled(speed > 0);
     }
 
     private void createBall() {
@@ -153,16 +178,16 @@ public class PhysicsDemo extends Application {
             if (x - radius < 0) {
                 x = radius;
                 vx = Math.abs(vx) * restitution;
-            } else if (x + radius > WIDTH) {
-                x = WIDTH - radius;
+            } else if (x + radius > viewWidth) {
+                x = viewWidth - radius;
                 vx = -Math.abs(vx) * restitution;
             }
 
             if (y - radius < 0) {
                 y = radius;
                 vy = Math.abs(vy) * restitution;
-            } else if (y + radius > HEIGHT) {
-                y = HEIGHT - radius;
+            } else if (y + radius > viewHeight) {
+                y = viewHeight - radius;
                 vy = -Math.abs(vy) * restitution;
             }
 
@@ -173,7 +198,7 @@ public class PhysicsDemo extends Application {
 
     private void render() {
         drawingContext.setFill(Color.BLACK);
-        drawingContext.fillRect(0, 0, WIDTH, HEIGHT);
+        drawingContext.fillRect(0, 0, viewWidth, viewHeight);
         for (PhysicsBall ball : balls) {
             ball.paint(drawingContext);
         }

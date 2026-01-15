@@ -9,11 +9,15 @@ public class NoiseGenerator {
     private final Map<Long, Double> cache = new HashMap<>();
 
     public NoiseGenerator() {
-        this.random = new Random();
+        this(new Random());
     }
 
     public NoiseGenerator(long seed) {
-        this.random = new Random(seed);
+        this(new Random(seed));
+    }
+
+    private NoiseGenerator(Random random) {
+        this.random = random;
     }
 
     public double getValue(double t) {

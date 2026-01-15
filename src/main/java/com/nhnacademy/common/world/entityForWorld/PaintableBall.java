@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.render.DrawingContext;
@@ -15,18 +15,15 @@ public class PaintableBall extends Ball {
     }
 
     public PaintableBall(double x, double y, double radius, Color color) {
-        super(new Point(x, y), radius);
-        setColor(color);
+        this(new Point(x, y), radius, color);
     }
 
     public PaintableBall(Point center, double radius) {
-        super(center, radius);
-        setColor(Color.RED); // Default Color RED
+        this(center, radius, Color.RED);
     }
 
     public PaintableBall(double x, double y, double radius) {
-        super(x, y, radius);
-        setColor(Color.RED); // Default Color RED
+        this(new Point(x, y), radius, Color.RED);
     }
 
     public void setColor(Color color) {

@@ -2,10 +2,10 @@ package com.nhnacademy.common;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.Ball;
-import com.nhnacademy.common.world.BoundedBall;
-import com.nhnacademy.common.world.MovableBall;
-import com.nhnacademy.common.world.PaintableBall;
+import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.entityForWorld.BoundedBall;
+import com.nhnacademy.common.world.entityForWorld.MovableBall;
+import com.nhnacademy.common.world.entityForWorld.PaintableBall;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

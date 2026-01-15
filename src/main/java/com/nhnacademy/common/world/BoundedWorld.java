@@ -2,6 +2,9 @@ package com.nhnacademy.common.world;
 
 import com.nhnacademy.common.physics.BallCollision;
 import com.nhnacademy.common.physics.CollisionDetector;
+import com.nhnacademy.common.world.entityForWorld.Ball;
+import com.nhnacademy.common.world.entityForWorld.BoundedBall;
+import com.nhnacademy.common.world.entityForWorld.MovableBall;
 import java.util.List;
 
 public class BoundedWorld extends MovableWorld {

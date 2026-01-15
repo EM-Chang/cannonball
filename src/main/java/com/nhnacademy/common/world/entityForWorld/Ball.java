@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world;
+package com.nhnacademy.common.world.entityForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.Collidable;
 import com.nhnacademy.common.behaviorcontracts.CollisionAction;
