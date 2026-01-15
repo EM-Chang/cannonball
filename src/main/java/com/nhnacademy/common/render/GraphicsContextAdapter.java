@@ -52,4 +52,29 @@ public class GraphicsContextAdapter implements DrawingContext {
     public void strokePolygon(double[] xPoints, double[] yPoints, int nPoints) {
         graphicsContext.strokePolygon(xPoints, yPoints, nPoints);
     }
+
+    @Override
+    public void strokeLine(double x1, double y1, double x2, double y2) {
+        graphicsContext.strokeLine(x1, y1, x2, y2);
+    }
+
+    @Override
+    public void strokeRect(double x, double y, double width, double height) {
+        graphicsContext.strokeRect(x, y, width, height);
+    }
+
+    @Override
+    public void setFont(javafx.scene.text.Font font) {
+        graphicsContext.setFont(font);
+    }
+
+    @Override
+    public void setTextAlign(javafx.scene.text.TextAlignment alignment) {
+        graphicsContext.setTextAlign(alignment);
+    }
+
+    @Override
+    public void fillText(String text, double x, double y) {
+        graphicsContext.fillText(text, x, y);
+    }
 }

@@ -31,8 +31,20 @@ public class Ball implements Paintable, Movable, Collidable {
         this(new Point(x, y), radius);
     }
 
+    public double getX() {
+        return center.getX();
+    }
+
+    public double getY() {
+        return center.getY();
+    }
+
     public void moveTo(Point newCenter) {
         setCenter(newCenter);
+    }
+
+    public void setPosition(double x, double y) {
+        setCenter(new Point(x, y));
     }
 
     public boolean contains(Point p) {
@@ -55,6 +67,13 @@ public class Ball implements Paintable, Movable, Collidable {
         return distance < (this.radius + other.radius);
     }
 
+    public boolean collidesWith(com.nhnacademy.common.behaviorcontracts.Boundable other) {
+        if (other == null) {
+            throw new IllegalArgumentException("other must not be null");
+        }
+        return getBounds().intersects(other.getBounds());
+    }
+
     public double getArea() {
         return Math.PI * Math.pow(radius, 2); // pi*r^2
     }
@@ -71,6 +90,13 @@ public class Ball implements Paintable, Movable, Collidable {
             throw new IllegalArgumentException("center must not be null");
         }
         this.center = center;
+    }
+
+    protected void setColor(Color color) {
+        if (color == null) {
+            throw new IllegalArgumentException("color must not be null");
+        }
+        this.color = color;
     }
 
     @Override

@@ -5,12 +5,15 @@ module com.nhnacademy {
     requires javafx.fxml;
     requires transitive javafx.graphics;
 
-    exports com.nhnacademy.cannongame.SmallDemo;
-    exports com.nhnacademy.cannongame.BoundedWorldMVP;
-    exports com.nhnacademy.cannongame.MovableWorldMVP;
+    exports com.nhnacademy.games.SmallDemo;
+    exports com.nhnacademy.games.BoundedWorldMVP;
+    exports com.nhnacademy.games.MovableWorldMVP;
+    exports com.nhnacademy.games.breakout;
+    exports com.nhnacademy.games.cannonPlay;
     exports com.nhnacademy.common.behaviorcontracts;
     exports com.nhnacademy.common.geometry;
     exports com.nhnacademy.common.physics;
     exports com.nhnacademy.common.render;
     exports com.nhnacademy.common.world;
+    exports com.nhnacademy.common.externalEffect;
 }

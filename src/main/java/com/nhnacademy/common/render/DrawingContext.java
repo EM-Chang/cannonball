@@ -11,4 +11,9 @@ public interface DrawingContext {
     void strokeOval(double x, double y, double width, double height);
     void fillPolygon(double[] xPoints, double[] yPoints, int nPoints);
     void strokePolygon(double[] xPoints, double[] yPoints, int nPoints);
+    void strokeLine(double x1, double y1, double x2, double y2);
+    void strokeRect(double x, double y, double width, double height);
+    void setFont(javafx.scene.text.Font font);
+    void setTextAlign(javafx.scene.text.TextAlignment alignment);
+    void fillText(String text, double x, double y);
 }

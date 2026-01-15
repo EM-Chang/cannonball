@@ -145,11 +145,11 @@ public class AbstractBallTest {
             return velocity.getY();
         }
 
-        double getX() {
+        public double getX() {
             return getCenter().getX();
         }
 
-        double getY() {
+        public double getY() {
             return getCenter().getY();
         }
 

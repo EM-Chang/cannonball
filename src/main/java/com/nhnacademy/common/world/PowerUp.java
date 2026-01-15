@@ -1,0 +1,84 @@
+package com.nhnacademy.common.world;
+
+import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
+import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
+import com.nhnacademy.common.render.DrawingContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
+
+public class PowerUp extends Ball {
+    private static final double FALL_SPEED = 100;
+    private static final double RADIUS = 15;
+
+    private final PowerUpType type;
+    private boolean collected = false;
+
+    public PowerUp(double x, double y, PowerUpType type) {
+        super(x, y, RADIUS);
+        if (type == null) {
+            throw new IllegalArgumentException("type must not be null");
+        }
+        this.type = type;
+        setColor(type.getColor());
+        setVelocity(new Vector2D(0, FALL_SPEED));
+    }
+
+    public PowerUpType getType() {
+        return type;
+    }
+
+    public boolean isCollected() {
+        return collected;
+    }
+
+    public void collect() {
+        collected = true;
+    }
+
+    @Override
+    public void paint(DrawingContext gc) {
+        if (gc == null) {
+            throw new IllegalArgumentException("graphicsContext must not be null");
+        }
+        if (collected) {
+            return;
+        }
+        Point center = getCenter();
+        double radius = getRadius();
+        gc.setFill(type.getColor());
+        gc.fillOval(center.getX() - radius, center.getY() - radius, radius * 2, radius * 2);
+
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font(14));
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText(type.getSymbol(), center.getX(), center.getY() + 5);
+    }
+
+    @Override
+    public void move(double deltaTime) {
+        Point center = getCenter();
+        double newY = center.getY() + (FALL_SPEED * deltaTime);
+        moveTo(new Point(center.getX(), newY));
+    }
+
+    public void applyEffect(BreakoutGame game) {
+        if (game == null) {
+            throw new IllegalArgumentException("game must not be null");
+        }
+        collected = true;
+        switch (type) {
+            case WIDER_PADDLE -> game.expandPaddle(1.5, type.getDuration());
+            case MULTI_BALL -> game.createMultiBalls();
+            case EXTRA_LIFE -> game.addLife();
+            case LASER -> game.enableLaser(type.getDuration());
+            case SLOW_BALL -> game.slowBall(type.getDuration());
+            case STICKY_PADDLE -> game.enableStickyPaddle(type.getDuration());
+            default -> {
+                // no-op
+            }
+        }
+    }
+}
