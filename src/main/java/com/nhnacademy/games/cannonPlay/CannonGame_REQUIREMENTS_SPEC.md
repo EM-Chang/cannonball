@@ -10,6 +10,7 @@ Main application: `CannonGame`.
 Extended application: `CannonGameWithPane` (right-side controls for external effects and level selection).
 Core game model: `CannonGameWorld` with Levels and Targets.
 External effects: Gravity, Wind, Air Resistance, Surface Friction, Material restitution.
+Collision handling: internal physics utilities (`ToWallCollision`, `ToBallCollision`) and restitution.
 
 ---
 
@@ -89,7 +90,7 @@ Load: Levels can be loaded or replaced at runtime.
 
 ### 4.2 CannonGameWorld
 Responsibilities: Maintain cannon, projectiles, targets, and score.
-Game loop: Update objects, handle collisions, resolve explosions.
+Game loop: Update objects, handle collisions (internalPhysics), resolve explosions.
 UI: Provide a top panel showing score/status.
 
 ---
