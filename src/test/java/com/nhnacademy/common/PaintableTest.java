@@ -1,6 +1,6 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable.CollisionAction;
 import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.world.Balls.Ball;

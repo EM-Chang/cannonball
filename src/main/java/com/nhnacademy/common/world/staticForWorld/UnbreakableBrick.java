@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world.staticForWorld;
 
 import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable.CollisionAction;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;

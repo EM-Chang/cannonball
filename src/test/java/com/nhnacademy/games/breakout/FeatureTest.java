@@ -78,12 +78,12 @@ class FeatureTest {
         }
 
         @Override
-        public com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction getCollisionAction() {
-            return com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction.BOUNCE;
+        public com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable.CollisionAction getCollisionAction() {
+            return com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable.CollisionAction.BOUNCE;
         }
 
         @Override
-        public void setCollisionAction(com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction action) {
+        public void setCollisionAction(com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable.CollisionAction action) {
             // no-op for test
         }
     }

@@ -22,9 +22,9 @@ Boundable
 └─ Collidable (com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable)
 ```
 
-## com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction
+## com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable.CollisionAction
 ```
-CollisionAction (enum)
+Collidable.CollisionAction (enum)
 ```
 
 ## com.nhnacademy.common.geometry.Vector
