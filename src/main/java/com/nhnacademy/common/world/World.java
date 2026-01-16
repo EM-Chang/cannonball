@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world;
 
-import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
+import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.world.Balls.Ball;
 import lombok.Getter;
 import java.util.ArrayList;

@@ -1,6 +1,5 @@
 package com.nhnacademy.games.cannonPlay;
 
-import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;

@@ -2,8 +2,6 @@ package com.nhnacademy.games.breakout;
 
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
-import com.nhnacademy.games.breakout.BreakoutWorld;
-import com.nhnacademy.games.breakout.LevelManager;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;
