@@ -1,6 +1,6 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.games.breakout.studyLab.BreakoutGame;
+import com.nhnacademy.games.breakout.BreakoutGame;
 
 import com.nhnacademy.common.world.staticForWorld.SimpleBrick;
 import javafx.scene.paint.Color;

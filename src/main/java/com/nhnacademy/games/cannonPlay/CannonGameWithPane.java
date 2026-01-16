@@ -1,6 +1,5 @@
 package com.nhnacademy.games.cannonPlay;
 
-import com.nhnacademy.common.world.Level;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

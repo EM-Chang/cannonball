@@ -1,11 +1,8 @@
 package com.nhnacademy.games.cannonPlay;
 
-import com.nhnacademy.common.world.Cannon;
-import com.nhnacademy.common.world.CannonGameWorld;
-import com.nhnacademy.common.world.Level;
 import com.nhnacademy.common.world.staticForWorld.StaticObject;
 import com.nhnacademy.common.world.staticForWorld.Target;
-import com.nhnacademy.common.world.TargetType;
+import com.nhnacademy.common.world.staticForWorld.Target.TargetType;
 import com.nhnacademy.common.world.staticForWorld.UnbreakableBrick;
 import java.io.IOException;
 import java.nio.file.Files;

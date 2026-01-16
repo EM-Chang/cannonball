@@ -2,12 +2,10 @@ package com.nhnacademy.games.cannonPlay;
 
 import com.nhnacademy.common.externalEffect.Gravity;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.world.Cannon;
-import com.nhnacademy.common.world.CannonGameWorld;
 import com.nhnacademy.common.world.Balls.Projectile;
-import com.nhnacademy.common.world.ProjectileType;
+import com.nhnacademy.common.world.Balls.Projectile.ProjectileType;
 import com.nhnacademy.common.world.staticForWorld.Target;
-import com.nhnacademy.common.world.TargetType;
+import com.nhnacademy.common.world.staticForWorld.Target.TargetType;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -55,7 +53,7 @@ class CannonGameTest {
 
     @Test
     void testExplosionDamage() {
-        CannonGameWorld world = new CannonGameWorld(800, 600);
+        CannonGameWorld world = new CannonGameWorld();
         Target target = new Target(200, 200, 50, 50, TargetType.STONE);
         world.addTarget(target);
 

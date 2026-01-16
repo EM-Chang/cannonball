@@ -1,7 +1,7 @@
 package com.nhnacademy.games.breakout;
 
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.BreakoutGameContext;
-import com.nhnacademy.games.breakout.studyLab.BreakoutGame.GameState;
+import com.nhnacademy.games.breakout.BreakoutGame.GameState;
 import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
@@ -59,7 +59,7 @@ class BreakoutTest {
 
     @Test
     void testGameStateTransitions() {
-        com.nhnacademy.games.breakout.studyLab.BreakoutGame game = new com.nhnacademy.games.breakout.studyLab.BreakoutGame();
+        com.nhnacademy.games.breakout.BreakoutGame game = new com.nhnacademy.games.breakout.BreakoutGame();
 
         assertEquals(GameState.MENU, game.getGameState());
 

@@ -10,7 +10,7 @@ import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Box;
-import com.nhnacademy.common.world.SimpleWorld;
+import com.nhnacademy.Demos.SimpleWorldMVP.SimpleWorld;
 import javafx.scene.paint.Color;
 import java.util.List;
 import org.junit.jupiter.api.Test;

@@ -69,16 +69,18 @@ public class PowerUp extends Ball {
             throw new IllegalArgumentException("game must not be null");
         }
         collected = true;
-        switch (type) {
-            case WIDER_PADDLE -> game.expandPaddle(1.5, type.getDuration());
-            case MULTI_BALL -> game.createMultiBalls();
-            case EXTRA_LIFE -> game.addLife();
-            case LASER -> game.enableLaser(type.getDuration());
-            case SLOW_BALL -> game.slowBall(type.getDuration());
-            case STICKY_PADDLE -> game.enableStickyPaddle(type.getDuration());
-            default -> {
-                // no-op
-            }
+        if (type == PowerUpType.WIDER_PADDLE) {
+            game.expandPaddle(1.5, type.getDuration());
+        } else if (type == PowerUpType.MULTI_BALL) {
+            game.createMultiBalls();
+        } else if (type == PowerUpType.EXTRA_LIFE) {
+            game.addLife();
+        } else if (type == PowerUpType.LASER) {
+            game.enableLaser(type.getDuration());
+        } else if (type == PowerUpType.SLOW_BALL) {
+            game.slowBall(type.getDuration());
+        } else if (type == PowerUpType.STICKY_PADDLE) {
+            game.enableStickyPaddle(type.getDuration());
         }
     }
 }

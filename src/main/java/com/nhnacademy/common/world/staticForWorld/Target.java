@@ -4,7 +4,6 @@ import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
 import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
 import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
-import com.nhnacademy.common.world.TargetType;
 import java.util.Random;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -12,6 +11,36 @@ import javafx.scene.text.TextAlignment;
 
 public class Target extends StaticObject implements Breakable, Collidable {
     private static final double CRACK_THRESHOLD = 0.5;
+
+    public enum TargetType {
+        WOODEN(50, Color.SADDLEBROWN, 1.0),
+        STONE(100, Color.GRAY, 2.0),
+        METAL(200, Color.SILVER, 3.0),
+        GLASS(75, Color.LIGHTBLUE, 0.5),
+        TNT(300, Color.RED, 1.0);
+
+        private final int points;
+        private final Color color;
+        private final double durability;
+
+        TargetType(int points, Color color, double durability) {
+            this.points = points;
+            this.color = color;
+            this.durability = durability;
+        }
+
+        public int getPoints() {
+            return points;
+        }
+
+        public Color getColor() {
+            return color;
+        }
+
+        public double getDurability() {
+            return durability;
+        }
+    }
 
     private final TargetType type;
     private final int points;

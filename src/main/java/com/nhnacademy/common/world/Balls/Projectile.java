@@ -6,7 +6,6 @@ import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
-import com.nhnacademy.common.world.ProjectileType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -26,21 +25,69 @@ public class Projectile extends PhysicsBall {
     private Double boundsWidth;
     private Double boundsHeight;
 
+    public enum ProjectileType {
+        NORMAL(Color.WHITE, 1.0, 50, 0.6),
+        HEAVY(Color.GRAY, 2.0, 70, 0.4),
+        EXPLOSIVE(Color.RED, 1.0, 100, 0.6),
+        SCATTER(Color.BLUE, 0.8, 30, 0.5),
+        BOUNCY(Color.GREEN, 1.0, 40, 0.9);
+
+        private final Color color;
+        private final double massMultiplier;
+        private final double explosionRadius;
+        private final double restitution;
+
+        ProjectileType(Color color, double massMultiplier, double explosionRadius, double restitution) {
+            this.color = color;
+            this.massMultiplier = massMultiplier;
+            this.explosionRadius = explosionRadius;
+            this.restitution = restitution;
+        }
+
+        public Color getColor() {
+            return color;
+        }
+
+        public double getMassMultiplier() {
+            return massMultiplier;
+        }
+
+        public double getExplosionRadius() {
+            return explosionRadius;
+        }
+
+        public double getRestitution() {
+            return restitution;
+        }
+    }
+
     public Projectile(Point center, Vector2D velocity, ProjectileType type) {
-        super(center, DEFAULT_RADIUS, type.getRestitution());
-        if (type == null) {
-            throw new IllegalArgumentException("type must not be null");
-        }
-        if (velocity == null) {
-            throw new IllegalArgumentException("velocity must not be null");
-        }
-        this.type = type;
-        setColor(type.getColor());
-        setVelocity(velocity);
+        super(center, DEFAULT_RADIUS, resolveRestitution(type));
+        this.type = requireType(type);
+        setColor(this.type.getColor());
+        setVelocity(requireVelocity(velocity));
     }
 
     public Projectile(double x, double y, Vector2D velocity, ProjectileType type) {
         this(new Point(x, y), velocity, type);
+    }
+
+    private static ProjectileType requireType(ProjectileType type) {
+        if (type == null) {
+            throw new IllegalArgumentException("type must not be null");
+        }
+        return type;
+    }
+
+    private static double resolveRestitution(ProjectileType type) {
+        return requireType(type).getRestitution();
+    }
+
+    private static Vector2D requireVelocity(Vector2D velocity) {
+        if (velocity == null) {
+            throw new IllegalArgumentException("velocity must not be null");
+        }
+        return velocity;
     }
 
     public ProjectileType getType() {
