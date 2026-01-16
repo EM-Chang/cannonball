@@ -1,4 +1,4 @@
-package com.nhnacademy.games.cannonPlay;
+package com.nhnacademy.games.cannonball;
 
 import com.nhnacademy.common.world.staticForWorld.StaticObject;
 import com.nhnacademy.common.world.staticForWorld.Target;

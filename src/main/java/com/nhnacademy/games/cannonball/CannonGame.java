@@ -1,4 +1,4 @@
-package com.nhnacademy.games.cannonPlay;
+package com.nhnacademy.games.cannonball;
 
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;

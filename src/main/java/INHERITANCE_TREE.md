@@ -102,6 +102,6 @@ Application
 ├─ BreakoutWorldDemo (com.nhnacademy.games.breakout.BreakoutWorldDemo)
 ├─ BreakoutGame (com.nhnacademy.games.breakout.studyLab.BreakoutGame)
 ├─ GameWithInputManager (com.nhnacademy.games.GameWithInputManagerMVP.GameWithInputManager)
-├─ CannonGame (com.nhnacademy.games.cannonPlay.CannonGame)
-└─ CannonGameWithPane (com.nhnacademy.games.cannonPlay.CannonGameWithPane)
+├─ CannonGame (com.nhnacademy.games.cannonball.CannonGame)
+└─ CannonGameWithPane (com.nhnacademy.games.cannonball.CannonGameWithPane)
 ```

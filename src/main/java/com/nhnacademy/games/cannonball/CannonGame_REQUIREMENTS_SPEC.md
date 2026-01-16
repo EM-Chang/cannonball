@@ -5,7 +5,7 @@
 ### 1.1 Purpose
 Build a physics-based cannon game in JavaFX to practice object-oriented design, game loops, and input handling.
 
-### 1.2 Scope (cannonPlay)
+### 1.2 Scope (cannonball)
 Main application: `CannonGame`.
 Extended application: `CannonGameWithPane` (right-side controls for external effects and level selection).
 Core game model: `CannonGameWorld` with Levels and Targets.
@@ -104,7 +104,7 @@ Puzzle: Destroy in a specific order; loss on wrong order.
 
 ---
 
-## 6. UI and Controls (cannonPlay)
+## 6. UI and Controls (cannonball)
 
 ### 6.1 CannonGame (Main UI)
 Main menu includes Start Game, Level Select, Settings, Exit.
@@ -117,5 +117,5 @@ Right pane uses tabs: Effects (Gravity, Wind angle/strength, Air Resistance, Sur
 
 ---
 
-## 7. Out of Scope for cannonPlay
-Brick breaker features are implemented in separate packages but are not part of cannonPlay requirements.
+## 7. Out of Scope for cannonball
+Brick breaker features are implemented in separate packages but are not part of cannonball requirements.

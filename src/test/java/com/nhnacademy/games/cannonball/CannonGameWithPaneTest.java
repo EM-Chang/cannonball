@@ -1,4 +1,4 @@
-package com.nhnacademy.games.cannonPlay;
+package com.nhnacademy.games.cannonball;
 
 import java.lang.reflect.Method;
 import javafx.application.Application;

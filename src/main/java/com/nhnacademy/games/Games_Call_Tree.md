@@ -1,7 +1,7 @@
 # Games Call Tree
 
 ```
-com.nhnacademy.games.cannonPlay
+com.nhnacademy.games.cannonball
 └─ CannonGameWithPane (main)
    ├─ CannonGame: owns CannonGameWorld, runs loop, handles input
    │  ├─ CannonGameWorld: updates physics objects, collisions, scoring

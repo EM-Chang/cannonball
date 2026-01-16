@@ -1,4 +1,4 @@
-package com.nhnacademy.games.cannonPlay;
+package com.nhnacademy.games.cannonball;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;

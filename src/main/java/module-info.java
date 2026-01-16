@@ -11,7 +11,7 @@ module com.nhnacademy {
     exports com.nhnacademy.Demos.SimpleWorldMVP;
     exports com.nhnacademy.games.breakout;
     exports com.nhnacademy.games.breakout.studyLab;
-    exports com.nhnacademy.games.cannonPlay;
+    exports com.nhnacademy.games.cannonball;
     exports com.nhnacademy.Demos.GameWithInputManagerMVP;
     exports com.nhnacademy.common.behaviorcontracts.gamecontracts;
     exports com.nhnacademy.common.behaviorcontracts.worldcontracts;
