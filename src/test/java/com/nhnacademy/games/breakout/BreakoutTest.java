@@ -60,13 +60,14 @@ class BreakoutTest {
     @Test
     void testGameStateTransitions() {
         com.nhnacademy.games.breakout.BreakoutGame game = new com.nhnacademy.games.breakout.BreakoutGame();
+        BreakoutInputHandler input = new BreakoutInputHandler(game);
 
         assertEquals(GameState.MENU, game.getGameState());
 
-        game.startGame();
+        input.startGame();
         assertEquals(GameState.PLAYING, game.getGameState());
 
-        game.pauseGame();
+        input.pauseGame();
         assertEquals(GameState.PAUSED, game.getGameState());
 
         for (int i = 0; i < 3; i++) {

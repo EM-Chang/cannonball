@@ -1,7 +1,5 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.games.breakout.BreakoutGame;
-
 import com.nhnacademy.common.world.staticForWorld.SimpleBrick;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;
@@ -13,23 +11,25 @@ class BreakoutGameTest {
     @Test
     void testGameStateTransitions() {
         BreakoutGame game = new BreakoutGame();
+        BreakoutInputHandler input = new BreakoutInputHandler(game);
 
         assertEquals(BreakoutGame.GameState.MENU, game.getGameState());
 
-        game.startGame();
+        input.startGame();
         assertEquals(BreakoutGame.GameState.PLAYING, game.getGameState());
 
-        game.pauseGame();
+        input.pauseGame();
         assertEquals(BreakoutGame.GameState.PAUSED, game.getGameState());
 
-        game.resumeGame();
+        input.resumeGame();
         assertEquals(BreakoutGame.GameState.PLAYING, game.getGameState());
     }
 
     @Test
     void testLoseLife() {
         BreakoutGame game = new BreakoutGame();
-        game.startGame();
+        BreakoutInputHandler input = new BreakoutInputHandler(game);
+        input.startGame();
 
         assertEquals(3, game.getLives());
 
@@ -46,7 +46,8 @@ class BreakoutGameTest {
     @Test
     void testGameOver() {
         BreakoutGame game = new BreakoutGame();
-        game.startGame();
+        BreakoutInputHandler input = new BreakoutInputHandler(game);
+        input.startGame();
 
         game.loseLife();
         game.loseLife();
@@ -58,7 +59,8 @@ class BreakoutGameTest {
     @Test
     void testLevelComplete() {
         BreakoutGame game = new BreakoutGame();
-        game.startGame();
+        BreakoutInputHandler input = new BreakoutInputHandler(game);
+        input.startGame();
 
         game.getWorld().clearBricks();
         game.checkGameConditions();
@@ -70,10 +72,11 @@ class BreakoutGameTest {
     @Test
     void testScoreAccumulation() {
         BreakoutGame game = new BreakoutGame();
+        BreakoutInputHandler input = new BreakoutInputHandler(game);
         SimpleBrick brick = new SimpleBrick(0, 0, 10, 10, Color.BLUE, 25);
 
         game.getWorld().handleBrickDestruction(brick);
-        game.startGame();
+        input.startGame();
         game.updateGame(0);
 
         assertEquals(25, game.getScore());

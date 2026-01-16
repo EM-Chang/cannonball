@@ -171,3 +171,11 @@ Example:
 `public record WallCollision(Wall wall, double penetration) { }`
 
 Note: inside a class, nested records are implicitly `static`, so `public record` is enough.
+
+# Subscribing to events
+Event subscription (or event handler registration) is the act of attaching a callback to a UI component so it is notified when an event occurs.  
+In JavaFX, methods like `setOnMouseMoved(...)` or `setOnKeyPressed(...)` register a handler; when the event fires, JavaFX invokes that handler.  
+Benefits: decouples input logic from rendering, and keeps the response localized to the component that owns the event.
+
+canvas.setOnMouseMoved(e -> this.handleMouseMove(e));
+canvas.setOnMouseMoved(this::handleMouseMove);

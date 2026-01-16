@@ -174,3 +174,8 @@ public class Ball implements Paintable, Movable, Collidable {
                 radius * 2, radius * 2);
     }
 }
+
+/*
+ * Class Ball에 대한 설명
+ * 
+ */
