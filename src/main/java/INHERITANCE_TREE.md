@@ -6,10 +6,10 @@ Ball
 ├─ PaintableBall (com.nhnacademy.common.world.Balls.PaintableBall)
 │  ├─ MovableBall (com.nhnacademy.common.world.Balls.MovableBall)
 │  │  └─ BoundedBall (com.nhnacademy.common.world.Balls.BoundedBall)
-│  └─ MovableBallV2 (com.nhnacademy.common.world.Balls.MovableBallV2)
+│  └─ MovableBallV2 (com.nhnacademy.common.studyLab.MovableBallV2)
 ├─ PhysicsBall (com.nhnacademy.common.world.Balls.PhysicsBall)
 │  └─ Projectile (com.nhnacademy.common.world.Balls.Projectile)
-├─ FireBall (com.nhnacademy.common.world.Balls.FireBall)
+├─ FireBall (com.nhnacademy.common.studyLab.FireBall)
 └─ PowerUp (com.nhnacademy.common.world.Balls.PowerUp)
 
 AbstractBall
@@ -40,9 +40,9 @@ Bounds
 └─ RectangleBounds (com.nhnacademy.common.geometry.RectangleBounds)
 ```
 
-## com.nhnacademy.common.geometry.Triangle
+## com.nhnacademy.common.studyLab.Triangle
 ```
-Triangle (com.nhnacademy.common.geometry.Triangle)
+Triangle (com.nhnacademy.common.studyLab.Triangle)
 ```
 
 ## com.nhnacademy.common.world.World
@@ -64,7 +64,7 @@ Box
 StaticObject
 ├─ SimpleBrick (com.nhnacademy.common.world.staticForWorld.SimpleBrick)
 │  ├─ MultiHitBrick (com.nhnacademy.common.world.staticForWorld.MultiHitBrick)
-│  │  └─ BossBrick (com.nhnacademy.common.world.staticForWorld.BossBrick)
+│  │  └─ BossBrick (com.nhnacademy.common.studyLab.BossBrick)
 │  ├─ ExplodingBrick (com.nhnacademy.common.world.staticForWorld.ExplodingBrick)
 │  └─ PowerUpBrick (com.nhnacademy.common.world.staticForWorld.PowerUpBrick)
 ├─ UnbreakableBrick (com.nhnacademy.common.world.staticForWorld.UnbreakableBrick)
@@ -101,7 +101,7 @@ Application
 ├─ SimpleWorldApp (com.nhnacademy.games.SimpleWorldMVP.SimpleWorldApp)
 ├─ BreakoutWorldDemo (com.nhnacademy.games.breakout.BreakoutWorldDemo)
 ├─ BreakoutGame (com.nhnacademy.games.breakout.BreakoutGame)
+├─ GameWithInputManager (com.nhnacademy.games.GameWithInputManagerMVP.GameWithInputManager)
 ├─ CannonGame (com.nhnacademy.games.cannonPlay.CannonGame)
-├─ CannonGameWithExternalEffectSandbox (com.nhnacademy.games.cannonPlay.CannonGameWithExternalEffectSandbox)
 └─ CannonGameWithPane (com.nhnacademy.games.cannonPlay.CannonGameWithPane)
 ```

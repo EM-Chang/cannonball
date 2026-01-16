@@ -18,6 +18,7 @@ module com.nhnacademy {
     exports com.nhnacademy.common.world;
     exports com.nhnacademy.common.world.Balls;
     exports com.nhnacademy.common.world.staticForWorld;
-    exports com.nhnacademy.common.world.factory;
+    exports com.nhnacademy.common.studyLab.factory;
     exports com.nhnacademy.common.externalEffect;
+    exports com.nhnacademy.common.studyLab;
 }

@@ -3,7 +3,7 @@ package com.nhnacademy.common.physics;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Balls.BoundedBall;
-public final class CollisionDetector {
+public final class ToWallCollision {
     public enum Wall {
         LEFT,
         RIGHT,
@@ -11,31 +11,18 @@ public final class CollisionDetector {
         BOTTOM
     }
 
-    public static final class WallCollision {
-        private final Wall wall;
-        private final double penetration;
-
-        public WallCollision(Wall wall, double penetration) {
+    public record WallCollision(Wall wall, double penetration) {
+        public WallCollision {
             if (wall == null) {
                 throw new IllegalArgumentException("wall must not be null");
             }
             if (penetration <= 0) {
                 throw new IllegalArgumentException("penetration must be > 0");
             }
-            this.wall = wall;
-            this.penetration = penetration;
-        }
-
-        public Wall getWall() {
-            return wall;
-        }
-
-        public double getPenetration() {
-            return penetration;
         }
     }
 
-    private CollisionDetector() {
+    private ToWallCollision() {
     }
 
     public static WallCollision checkWallCollision(BoundedBall ball,
@@ -71,12 +58,12 @@ public final class CollisionDetector {
         return null;
     }
 
-    public static void resolveWallCollision(BoundedBall ball, WallCollision collision) {
+    public static void resolveWallCollision(BoundedBall ball, WallCollision wallCollision) {
         if (ball == null) {
             throw new IllegalArgumentException("ball must not be null");
         }
-        if (collision == null) {
-            throw new IllegalArgumentException("collision must not be null");
+        if (wallCollision == null) {
+            throw new IllegalArgumentException("wallCollision must not be null");
         }
         Point center = ball.getCenter();
         Vector2D velocity = ball.getVelocity();
@@ -85,24 +72,24 @@ public final class CollisionDetector {
         double vx = velocity.getX();
         double vy = velocity.getY();
 
-        switch (collision.getWall()) {
+        switch (wallCollision.wall()) {
             case LEFT -> {
-                x += collision.getPenetration();
+                x += wallCollision.penetration();
                 vx = -vx;
             }
             case RIGHT -> {
-                x -= collision.getPenetration();
+                x -= wallCollision.penetration();
                 vx = -vx;
             }
             case TOP -> {
-                y += collision.getPenetration();
+                y += wallCollision.penetration();
                 vy = -vy;
             }
             case BOTTOM -> {
-                y -= collision.getPenetration();
+                y -= wallCollision.penetration();
                 vy = -vy;
             }
-            default -> throw new IllegalStateException("unexpected wall: " + collision.getWall());
+            default -> throw new IllegalStateException("unexpected wall: " + wallCollision.wall());
         }
 
         ball.moveTo(new Point(x, y));

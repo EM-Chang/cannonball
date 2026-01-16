@@ -1,6 +1,9 @@
 package com.nhnacademy.common.geometry;
 
-// 충돌/영역 박스
+/* # Bounds and the Subclasses
+Relating boundary, not the visual shape itself,
+'abstract class Bounds' defines the common API for the shapes(subcleasses).
+*/
 public abstract class Bounds {
 
     public abstract double getMinX();
@@ -56,7 +59,9 @@ public abstract class Bounds {
                 && other.getMaxY() <= getMaxY();
     }
 
-    // 겹쳤는지 판단
+    // intersets(...) calc basing min/max X/Y.
+    // it means that we need shape-specific @override to be more pricise
+
     public boolean intersects(Bounds other) {
         if (other == null) {
             throw new IllegalArgumentException("other must not be null");

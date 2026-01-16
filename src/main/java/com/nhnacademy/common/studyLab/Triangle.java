@@ -1,4 +1,4 @@
-package com.nhnacademy.common.geometry;
+package com.nhnacademy.common.studyLab;
 
 import com.nhnacademy.common.behaviorcontracts.Collidable;
 import com.nhnacademy.common.behaviorcontracts.CollisionAction;

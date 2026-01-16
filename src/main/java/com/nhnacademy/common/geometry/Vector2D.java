@@ -14,7 +14,7 @@ public class Vector2D extends Vector {
     }
 
     @Override
-    public double get(int index) {
+    public double getAxisValue(int index) {
         return switch (index) {
             case 0 -> x;
             case 1 -> y;

@@ -1,4 +1,7 @@
-package com.nhnacademy.common.geometry;
+package com.nhnacademy.common.studyLab;
+
+import com.nhnacademy.common.geometry.Point;
+import com.nhnacademy.common.geometry.Vector2D;
 
 public abstract class Shape {
     protected Point position;

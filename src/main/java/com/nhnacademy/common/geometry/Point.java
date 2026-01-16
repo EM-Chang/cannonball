@@ -2,7 +2,8 @@ package com.nhnacademy.common.geometry;
 
 import lombok.Getter;
 
-// Point is immutable
+// Immutable class like Point forces the changes to be explicit
+
 @Getter
 public class Point {
     private final double x;

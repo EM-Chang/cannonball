@@ -2,7 +2,7 @@ package com.nhnacademy.common.world.Balls;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.physics.CollisionDetector;
+import com.nhnacademy.common.physics.ToWallCollision;
 import javafx.scene.paint.Color;
 
 public class BoundedBall extends MovableBall {
@@ -52,13 +52,13 @@ public class BoundedBall extends MovableBall {
         double nextCenterY = getCenter().getY() + (velocity.getY() * deltaTime);
         setCenter(new Point(nextCenterX, nextCenterY));
         for (int i = 0; i < 2; i++) {
-            CollisionDetector.WallCollision collision =
-                    CollisionDetector.checkWallCollision(this,
+            ToWallCollision.WallCollision collision =
+                    ToWallCollision.checkWallCollision(this,
                             boundaryMinX, boundaryMinY, boundaryMaxX, boundaryMaxY);
             if (collision == null) {
                 break;
             }
-            CollisionDetector.resolveWallCollision(this, collision);
+            ToWallCollision.resolveWallCollision(this, collision);
         }
     }
 

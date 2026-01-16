@@ -9,6 +9,7 @@ public enum Material {
     SUPER_BALL(0.95);
 
     private final double restitution;
+    // coefficient of restitution = bounciness
 
     Material(double restitution) {
         this.restitution = restitution;

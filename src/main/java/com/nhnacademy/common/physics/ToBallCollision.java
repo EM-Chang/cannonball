@@ -5,8 +5,8 @@ import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.MovableBall;
 
-public final class BallCollision {
-    private BallCollision() {
+public final class ToBallCollision {
+    private ToBallCollision() {
     }
 
     public static boolean areColliding(Ball ball1, Ball ball2) {

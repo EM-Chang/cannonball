@@ -1,7 +1,7 @@
 package com.nhnacademy.common;
 
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.geometry.Shape;
+import com.nhnacademy.common.studyLab.Shape;
 import java.lang.reflect.Modifier;
 import org.junit.jupiter.api.Test;
 

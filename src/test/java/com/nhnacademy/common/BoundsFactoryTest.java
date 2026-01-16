@@ -1,7 +1,7 @@
 package com.nhnacademy.common;
 
 import com.nhnacademy.common.geometry.Bounds;
-import com.nhnacademy.common.geometry.BoundsFactory;
+import com.nhnacademy.common.studyLab.factory.BoundsFactory;
 import com.nhnacademy.common.geometry.CircleBounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;

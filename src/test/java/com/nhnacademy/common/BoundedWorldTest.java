@@ -129,7 +129,7 @@ class BoundedWorldTest {
     }
 
     @Test
-    void update_multipleBallCollisions_allSeparated() {
+    void update_multipleToBallCollisions_allSeparated() {
         BoundedWorld world = new BoundedWorld(800, 600);
         MovableBall ballA = new MovableBall(new Point(300, 300), 10, Color.RED);
         MovableBall ballB = new MovableBall(new Point(318, 300), 10, Color.BLUE);

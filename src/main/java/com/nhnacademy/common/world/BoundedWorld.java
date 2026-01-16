@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world;
 
-import com.nhnacademy.common.physics.BallCollision;
-import com.nhnacademy.common.physics.CollisionDetector;
+import com.nhnacademy.common.physics.ToBallCollision;
+import com.nhnacademy.common.physics.ToWallCollision;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.BoundedBall;
 import com.nhnacademy.common.world.Balls.MovableBall;
@@ -26,23 +26,23 @@ public class BoundedWorld extends MovableWorld {
 
         List<Ball> balls = getBalls();
         resolveWallCollisions(balls); // WallCol
-        resolveBallCollisions(balls); // BallCol
+        resolveToBallCollisions(balls); // BallCol
         resolveWallCollisions(balls); // WallCol one more
     }
 
     private void resolveWallCollisions(List<Ball> balls) {
         for (Ball ball : balls) {
             if (ball instanceof BoundedBall) {
-                CollisionDetector.WallCollision collision = CollisionDetector.checkWallCollision((BoundedBall) ball,
+                ToWallCollision.WallCollision collision = ToWallCollision.checkWallCollision((BoundedBall) ball,
                         0, 0, getWidth(), getHeight());
                 if (collision != null) {
-                    CollisionDetector.resolveWallCollision((BoundedBall) ball, collision);
+                    ToWallCollision.resolveWallCollision((BoundedBall) ball, collision);
                 }
             }
         }
     }
 
-    private void resolveBallCollisions(List<Ball> balls) {
+    private void resolveToBallCollisions(List<Ball> balls) {
         int maxPasses = Math.max(1, balls.size() * 10);
         for (int pass = 0; pass < maxPasses; pass++) {
             boolean anyCollision = false;
@@ -56,9 +56,9 @@ public class BoundedWorld extends MovableWorld {
                     if (!(ballB instanceof MovableBall)) {
                         continue;
                     }
-                    if (BallCollision.areColliding(ballA, ballB)) {
-                        BallCollision.separateBalls(ballA, ballB);
-                        BallCollision.resolveElasticCollision((MovableBall) ballA, (MovableBall) ballB);
+                    if (ToBallCollision.areColliding(ballA, ballB)) {
+                        ToBallCollision.separateBalls(ballA, ballB);
+                        ToBallCollision.resolveElasticCollision((MovableBall) ballA, (MovableBall) ballB);
                         anyCollision = true;
                     }
                 }

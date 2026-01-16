@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BreakoutTest {
 
     @Test
-    void testPaddleBallCollision() {
+    void testPaddleToBallCollision() {
         BreakoutWorld world = new BreakoutWorld(800, 600);
         BreakoutPaddle paddle = new BreakoutPaddle(new Point(400, 550), 100, 20, Color.BLUE, 0.1);
         world.setPaddle(paddle);

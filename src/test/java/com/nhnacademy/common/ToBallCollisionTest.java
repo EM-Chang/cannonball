@@ -2,7 +2,7 @@ package com.nhnacademy.common;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.physics.BallCollision;
+import com.nhnacademy.common.physics.ToBallCollision;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.MovableBall;
 import org.junit.jupiter.api.Test;
@@ -11,17 +11,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class BallCollisionTest {
+public class ToBallCollisionTest {
 
     @Test
     public void areColliding_overlapThenSeparated_returnsTrueThenFalse() {
         Ball ball1 = new Ball(new Point(100, 100), 30);
         Ball ball2 = new Ball(new Point(150, 100), 30);
 
-        assertTrue(BallCollision.areColliding(ball1, ball2));
+        assertTrue(ToBallCollision.areColliding(ball1, ball2));
 
         ball2.moveTo(new Point(200, 100));
-        assertFalse(BallCollision.areColliding(ball1, ball2));
+        assertFalse(ToBallCollision.areColliding(ball1, ball2));
     }
 
     @Test
@@ -36,7 +36,7 @@ public class BallCollisionTest {
                 ball1.getRadius() * ball1.getVelocity().getX()
                         + ball2.getRadius() * ball2.getVelocity().getX();
 
-        BallCollision.resolveElasticCollision(ball1, ball2);
+        ToBallCollision.resolveElasticCollision(ball1, ball2);
 
         double totalMomentumAfter =
                 ball1.getRadius() * ball1.getVelocity().getX()
@@ -50,11 +50,11 @@ public class BallCollisionTest {
         MovableBall ball1 = new MovableBall(new Point(100, 100), 20);
         MovableBall ball2 = new MovableBall(new Point(125, 100), 20);
 
-        assertTrue(BallCollision.areColliding(ball1, ball2), "공들이 겹쳐있어야 합니다");
+        assertTrue(ToBallCollision.areColliding(ball1, ball2), "공들이 겹쳐있어야 합니다");
 
-        BallCollision.separateBalls(ball1, ball2);
+        ToBallCollision.separateBalls(ball1, ball2);
 
-        assertFalse(BallCollision.areColliding(ball1, ball2),
+        assertFalse(ToBallCollision.areColliding(ball1, ball2),
                 "분리 후에도 공들이 겹쳐있습니다");
 
         Point center1 = ball1.getCenter();

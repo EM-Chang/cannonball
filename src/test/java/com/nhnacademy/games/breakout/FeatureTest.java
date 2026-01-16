@@ -4,7 +4,7 @@ import com.nhnacademy.common.behaviorcontracts.Breakable;
 import com.nhnacademy.common.behaviorcontracts.Collidable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.RectangleBounds;
-import com.nhnacademy.common.world.Balls.FireBall;
+import com.nhnacademy.common.studyLab.FireBall;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

@@ -14,7 +14,7 @@ import com.nhnacademy.common.render.DrawingContext;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.Box;
 import com.nhnacademy.common.world.Balls.MovableBox;
-import com.nhnacademy.common.geometry.Triangle;
+import com.nhnacademy.common.studyLab.Triangle;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

@@ -1,4 +1,4 @@
-package com.nhnacademy.common.world.factory;
+package com.nhnacademy.common.studyLab.factory;
 
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;

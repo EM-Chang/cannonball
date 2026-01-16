@@ -3,7 +3,7 @@ package com.nhnacademy.common.geometry;
 public abstract class Vector {
 
     // index로 축별 값을 읽어...(0=x, 1=y).
-    public abstract double get(int index);
+    public abstract double getAxisValue(int index);
 
     // 2 -> 2D, 3 -> 3D
     public abstract int getDimension();
@@ -13,7 +13,7 @@ public abstract class Vector {
         double sum = 0;
         int dimension = getDimension();
         for (int i = 0; i < dimension; i++) {
-            double value = get(i);
+            double value = getAxisValue(i);
             sum += value * value;
         }
         return Math.sqrt(sum);
@@ -32,7 +32,7 @@ public abstract class Vector {
         double sum = 0;
         int dimension = getDimension();
         for (int i = 0; i < dimension; i++) {
-            sum += get(i) * other.get(i);
+            sum += getAxisValue(i) * other.getAxisValue(i);
         }
         return sum;
     }

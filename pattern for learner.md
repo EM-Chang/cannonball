@@ -60,3 +60,114 @@ Understand StaticObject as a base for non-moving world objects and how its subcl
 ## Notes
 - Keep shared geometry and color in the base class.
 - Push gameplay rules (hits, explosions, drops) into subclasses.
+
+
+# Bounds and the Subclasses
+
+## Goal
+Understand how Bounds defines a common collision API and how concrete bounds implement shape-specific logic.
+
+## Prerequisites
+- Abstract classes and method overriding
+- Coordinate systems (min/max, width/height)
+- Basic collision concepts (overlap, containment)
+
+## Learning Steps
+1. Read the `Bounds` API and list the required methods (min/max).
+2. Inspect `CircleBounds` and `RectangleBounds` to see how they store geometry.
+3. Trace how `intersects` and `contains` use the abstract API.
+4. Find where bounds are created (e.g., in Ball or Box) and used in collision checks.
+5. Compare rectangle-rectangle vs circle-rectangle collisions in the codebase.
+
+## Practice Tasks
+- Draw the min/max box for a circle and verify `getWidth()`/`getHeight()`.
+- Add a small test that checks `contains` for a boundary edge case.
+- Explain why `Bounds` has no fields and how subclasses supply data.
+
+## Checkpoints
+- I can explain why `Bounds` is abstract and field-free.
+- I can implement a new Bounds shape that fits the API.
+- I can trace a collision check from object -> bounds -> intersects.
+
+## Notes
+- Bounds are “hitboxes,” not render shapes.
+- Consistent min/max logic keeps collision code reusable.
+
+# Point (immutable)
+
+## Goal
+Understand why `Point` is immutable and how that affects movement and state changes in the game.
+
+## Prerequisites
+- Basic class usage in Java
+- Understanding of object references
+- Familiarity with position updates in the game loop
+
+## Learning Steps
+1. Read `Point` and identify which fields are final and which methods return new values.
+2. Find where positions are updated (e.g., `moveBy`, `moveTo`) and see how new Points are created.
+3. Compare immutable Point usage with a hypothetical mutable version.
+4. Trace a movement path and confirm no shared Point references are mutated.
+5. Explain how immutability reduces side effects in collision and rendering.
+
+## Practice Tasks
+- Replace a position update with a new `Point` and confirm behavior is unchanged.
+- Add a test that verifies the original `Point` reference does not change after a move.
+- Trace where a Point is reused and confirm it is safe to share.
+
+## Checkpoints
+- I can explain why immutability makes position changes explicit.
+- I can update positions without mutating shared objects.
+- I can spot bugs that would arise with a mutable Point.
+
+## Notes
+- Immutability favors clarity over in-place updates.
+- New objects are cheap compared to debugging hidden side effects.
+
+---
+
+# Nested static class WallCollision
+
+## Goal
+Understand why `WallCollision` is a nested static class and how it encapsulates collision results.
+
+## Prerequisites
+- Nested classes in Java
+- Difference between static and non-static inner classes
+- Basic collision concepts (wall, penetration)
+
+## Learning Steps
+1. Read `ToWallCollision.WallCollision` and list its fields.
+2. Identify where it is created and why it carries both wall and penetration.
+3. Compare static vs non-static inner class behavior (outer instance reference).
+4. Trace how `WallCollision` flows into `resolveWallCollision`.
+5. Consider alternatives (record, pair) and compare clarity.
+
+## Practice Tasks
+- Add a small helper method that creates a `WallCollision` for testing.
+- Log the wall and penetration to confirm the collision path.
+- Refactor `WallCollision` into a record and compare call sites.
+
+## Checkpoints
+- I can explain why `WallCollision` is static.
+- I can describe what data it holds and why.
+- I can trace how it drives wall response behavior.
+
+## Notes
+- Nested static classes avoid outer-instance coupling.
+- Keep collision results small and explicit.
+
+## Usage Example (static vs non-static)
+Static nested:
+`ToWallCollision.WallCollision hit = new ToWallCollision.WallCollision(Wall.LEFT, 2.0);`
+
+Non-static inner (requires outer instance):
+`ToWallCollision outer = new ToWallCollision();`
+`ToWallCollision.WallCollision hit = outer.new WallCollision(Wall.LEFT, 2.0);`
+
+## Refactor to public record
+Use a record for concise, immutable collision data.
+Example:
+`public record WallCollision(Wall wall, double penetration) { }`
+
+Note: inside a class, nested records are implicitly `static`, so `public record` is enough.

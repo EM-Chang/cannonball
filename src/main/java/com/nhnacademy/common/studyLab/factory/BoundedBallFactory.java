@@ -1,14 +1,14 @@
-package com.nhnacademy.common.world.factory;
+package com.nhnacademy.common.studyLab.factory;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.world.Balls.Ball;
-import com.nhnacademy.common.world.Balls.SimpleMovableBall;
+import com.nhnacademy.common.world.Balls.BoundedBall;
 
-public class SimpleBallFactory extends BallFactory {
+public class BoundedBallFactory extends BallFactory {
 
     @Override
     public Ball createBall(Point center, double radius) {
-        return new SimpleMovableBall(center, radius);
+        return new BoundedBall(center, radius);
     }
 
     @Override
