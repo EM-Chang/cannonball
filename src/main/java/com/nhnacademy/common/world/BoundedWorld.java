@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world;
 
-import com.nhnacademy.common.physics.ToBallCollision;
-import com.nhnacademy.common.physics.ToWallCollision;
+import com.nhnacademy.common.internalPhysics.ToBallCollision;
+import com.nhnacademy.common.internalPhysics.ToWallCollision;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.BoundedBall;
 import com.nhnacademy.common.world.Balls.MovableBall;

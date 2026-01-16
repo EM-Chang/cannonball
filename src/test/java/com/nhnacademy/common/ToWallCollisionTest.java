@@ -1,7 +1,7 @@
 package com.nhnacademy.common;
 
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.physics.ToWallCollision;
+import com.nhnacademy.common.internalPhysics.ToWallCollision;
 import com.nhnacademy.common.world.Balls.BoundedBall;
 import org.junit.jupiter.api.Test;
 

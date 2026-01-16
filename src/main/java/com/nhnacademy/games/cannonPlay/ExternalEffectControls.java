@@ -2,7 +2,7 @@ package com.nhnacademy.games.cannonPlay;
 
 import com.nhnacademy.common.externalEffect.PhysicsWorld;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.physics.Material;
+import com.nhnacademy.common.internalPhysics.Material;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ChoiceBox;

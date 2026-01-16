@@ -2,7 +2,7 @@ package com.nhnacademy.common.world.Balls;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.physics.ToWallCollision;
+import com.nhnacademy.common.internalPhysics.ToWallCollision;
 import javafx.scene.paint.Color;
 
 public class BoundedBall extends MovableBall {

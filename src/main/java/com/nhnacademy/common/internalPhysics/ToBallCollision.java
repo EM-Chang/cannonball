@@ -1,4 +1,4 @@
-package com.nhnacademy.common.physics;
+package com.nhnacademy.common.internalPhysics;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;

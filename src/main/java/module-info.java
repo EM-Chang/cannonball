@@ -16,7 +16,7 @@ module com.nhnacademy {
     exports com.nhnacademy.common.behaviorcontracts.gamecontracts;
     exports com.nhnacademy.common.behaviorcontracts.worldcontracts;
     exports com.nhnacademy.common.geometry;
-    exports com.nhnacademy.common.physics;
+    exports com.nhnacademy.common.internalPhysics;
     exports com.nhnacademy.common.render;
     exports com.nhnacademy.common.world;
     exports com.nhnacademy.common.world.Balls;

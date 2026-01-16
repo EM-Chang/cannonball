@@ -1,4 +1,4 @@
-package com.nhnacademy.common.physics;
+package com.nhnacademy.common.internalPhysics;
 
 public enum Material {
     RUBBER(0.9),

@@ -3,7 +3,7 @@ package com.nhnacademy.Demos.SmallDemo;
 import com.nhnacademy.common.externalEffect.PhysicsWorld;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.physics.Material;
+import com.nhnacademy.common.internalPhysics.Material;
 import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.PhysicsBall;
