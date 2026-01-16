@@ -1,6 +1,6 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.PaintableBall;
 import com.nhnacademy.common.world.World;
 import javafx.scene.paint.Color;
@@ -17,7 +17,7 @@ class WorldDrawTest {
     void draw_executesWithoutException() {
         World world = new World(200, 150);
         world.add(new PaintableBall(50, 50, 10, Color.RED));
-        DrawingContext gc = mock(DrawingContext.class);
+        RenderContext gc = mock(RenderContext.class);
 
         assertDoesNotThrow(() -> world.draw(gc));
     }
@@ -25,7 +25,7 @@ class WorldDrawTest {
     @Test
     void draw_withEmptyWorld_executes() {
         World world = new World(200, 150);
-        DrawingContext gc = mock(DrawingContext.class);
+        RenderContext gc = mock(RenderContext.class);
 
         assertDoesNotThrow(() -> world.draw(gc));
 
@@ -38,7 +38,7 @@ class WorldDrawTest {
         World world = new World(200, 150);
         world.add(new PaintableBall(50, 50, 10, Color.RED));
         world.add(new PaintableBall(120, 80, 15, Color.BLUE));
-        DrawingContext gc = mock(DrawingContext.class);
+        RenderContext gc = mock(RenderContext.class);
 
         world.draw(gc);
 

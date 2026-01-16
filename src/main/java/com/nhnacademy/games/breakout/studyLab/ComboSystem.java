@@ -1,4 +1,4 @@
-package com.nhnacademy.games.breakout;
+package com.nhnacademy.games.breakout.studyLab;
 
 public class ComboSystem {
     private static final long COMBO_TIMEOUT_MS = 2000;

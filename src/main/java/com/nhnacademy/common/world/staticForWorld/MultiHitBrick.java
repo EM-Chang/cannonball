@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world.staticForWorld;
 
-import com.nhnacademy.common.behaviorcontracts.MultiHit;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.MultiHit;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;
 
 public class MultiHitBrick extends SimpleBrick implements MultiHit {
@@ -37,7 +37,7 @@ public class MultiHitBrick extends SimpleBrick implements MultiHit {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         super.paint(gc);
         if (!isBroken() && hitPoints < maxHitPoints) {
             gc.setStroke(Color.BLACK);

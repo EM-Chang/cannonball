@@ -1,10 +1,10 @@
 package com.nhnacademy.common.world.Balls;
 
-import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
-import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.BreakoutGameContext;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
@@ -39,7 +39,7 @@ public class PowerUp extends Ball {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }
@@ -64,7 +64,7 @@ public class PowerUp extends Ball {
         moveTo(new Point(center.getX(), newY));
     }
 
-    public void applyEffect(BreakoutGame game) {
+    public void applyEffect(BreakoutGameContext game) {
         if (game == null) {
             throw new IllegalArgumentException("game must not be null");
         }

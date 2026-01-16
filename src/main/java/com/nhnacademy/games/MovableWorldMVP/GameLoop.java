@@ -1,6 +1,6 @@
 package com.nhnacademy.games.MovableWorldMVP;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.MovableWorld;
 import javafx.animation.AnimationTimer;
 import javafx.scene.canvas.GraphicsContext;
@@ -10,7 +10,7 @@ public class GameLoop extends AnimationTimer {
     private final MovableWorld world;
     private final PhysicsEngine physicsEngine;
     private final TrailVisualizer trailVisualizer;
-    private final DrawingContext drawingContext;
+    private final RenderContext drawingContext;
     private final GraphicsContext graphicsContext;
     private final Label fpsLabel;
     private final Label countLabel;
@@ -23,7 +23,7 @@ public class GameLoop extends AnimationTimer {
     public GameLoop(MovableWorld world,
                     PhysicsEngine physicsEngine,
                     TrailVisualizer trailVisualizer,
-                    DrawingContext drawingContext,
+                    RenderContext drawingContext,
                     GraphicsContext graphicsContext,
                     Label fpsLabel,
                     Label countLabel) {

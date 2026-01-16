@@ -1,16 +1,16 @@
 package com.nhnacademy.common.world.Balls;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.behaviorcontracts.Movable;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.CircleBounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import javafx.scene.paint.Color;
 import lombok.Getter;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 
 @Getter
 public class Ball implements Paintable, Movable, Collidable {
@@ -67,7 +67,7 @@ public class Ball implements Paintable, Movable, Collidable {
         return distance < (this.radius + other.radius);
     }
 
-    public boolean collidesWith(com.nhnacademy.common.behaviorcontracts.Boundable other) {
+    public boolean collidesWith(com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable other) {
         if (other == null) {
             throw new IllegalArgumentException("other must not be null");
         }
@@ -165,7 +165,7 @@ public class Ball implements Paintable, Movable, Collidable {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

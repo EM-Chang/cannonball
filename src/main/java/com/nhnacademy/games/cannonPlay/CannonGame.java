@@ -2,7 +2,7 @@ package com.nhnacademy.games.cannonPlay;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Cannon;
 import com.nhnacademy.common.world.CannonGameWorld;
@@ -46,7 +46,7 @@ public class CannonGame extends Application {
     private Stage primaryStage;
     private Timeline gameLoop;
     private Canvas canvas;
-    private DrawingContext drawingContext;
+    private RenderContext drawingContext;
     private boolean paused;
 
     private Slider powerSlider;

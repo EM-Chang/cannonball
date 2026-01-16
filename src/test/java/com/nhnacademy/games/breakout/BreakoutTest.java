@@ -1,8 +1,8 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
-import com.nhnacademy.games.breakout.BreakoutGame.GameState;
-import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.BreakoutGameContext;
+import com.nhnacademy.games.breakout.studyLab.BreakoutGame.GameState;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Balls.PowerUp;
@@ -49,7 +49,7 @@ class BreakoutTest {
     @Test
     void testPowerUpEffect() {
         PowerUp powerUp = new PowerUp(0, 0, PowerUpType.WIDER_PADDLE);
-        TestBreakoutGame game = new TestBreakoutGame();
+        TestBreakoutGameContext game = new TestBreakoutGameContext();
 
         powerUp.applyEffect(game);
 
@@ -59,7 +59,7 @@ class BreakoutTest {
 
     @Test
     void testGameStateTransitions() {
-        com.nhnacademy.games.breakout.BreakoutGame game = new com.nhnacademy.games.breakout.BreakoutGame();
+        com.nhnacademy.games.breakout.studyLab.BreakoutGame game = new com.nhnacademy.games.breakout.studyLab.BreakoutGame();
 
         assertEquals(GameState.MENU, game.getGameState());
 
@@ -75,7 +75,7 @@ class BreakoutTest {
         assertEquals(GameState.GAME_OVER, game.getGameState());
     }
 
-    private static class TestBreakoutGame implements BreakoutGame {
+    private static class TestBreakoutGameContext implements BreakoutGameContext {
         private int expandCalls;
         private double expandFactor;
 

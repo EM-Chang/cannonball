@@ -1,14 +1,14 @@
 package com.nhnacademy.common.studyLab;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.behaviorcontracts.Movable;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;
 
 public class Triangle implements Paintable, Movable, Collidable {
@@ -38,7 +38,7 @@ public class Triangle implements Paintable, Movable, Collidable {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

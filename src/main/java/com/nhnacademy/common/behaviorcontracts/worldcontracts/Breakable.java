@@ -1,4 +1,4 @@
-package com.nhnacademy.common.behaviorcontracts;
+package com.nhnacademy.common.behaviorcontracts.worldcontracts;
 
 public interface Breakable {
     void hit(int damage);

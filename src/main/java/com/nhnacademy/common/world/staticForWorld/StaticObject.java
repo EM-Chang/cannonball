@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world.staticForWorld;
 
-import com.nhnacademy.common.behaviorcontracts.Boundable;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;

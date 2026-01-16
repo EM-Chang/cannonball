@@ -1,6 +1,6 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.behaviorcontracts.Breakable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
 import com.nhnacademy.common.world.staticForWorld.ExplodingBrick;
 import com.nhnacademy.common.world.staticForWorld.MultiHitBrick;
 import com.nhnacademy.common.world.staticForWorld.PowerUpBrick;

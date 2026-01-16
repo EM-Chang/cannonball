@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world.Balls;
 
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;
 import lombok.Getter;
 
@@ -33,7 +33,7 @@ public class PaintableBall extends Ball {
         this.color = color;
     }
 
-    public void draw(DrawingContext gc) {
+    public void draw(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }
@@ -51,7 +51,7 @@ public class PaintableBall extends Ball {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

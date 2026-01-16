@@ -1,10 +1,11 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.behaviorcontracts.Breakable;
-import com.nhnacademy.common.behaviorcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.studyLab.FireBall;
+import com.nhnacademy.games.breakout.studyLab.ComboSystem;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -77,12 +78,12 @@ class FeatureTest {
         }
 
         @Override
-        public com.nhnacademy.common.behaviorcontracts.CollisionAction getCollisionAction() {
-            return com.nhnacademy.common.behaviorcontracts.CollisionAction.BOUNCE;
+        public com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction getCollisionAction() {
+            return com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction.BOUNCE;
         }
 
         @Override
-        public void setCollisionAction(com.nhnacademy.common.behaviorcontracts.CollisionAction action) {
+        public void setCollisionAction(com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction action) {
             // no-op for test
         }
     }

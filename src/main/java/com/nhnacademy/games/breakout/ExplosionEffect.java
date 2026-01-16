@@ -1,6 +1,6 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;
 
 public class ExplosionEffect {
@@ -25,7 +25,7 @@ public class ExplosionEffect {
         return timeRemaining <= 0;
     }
 
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

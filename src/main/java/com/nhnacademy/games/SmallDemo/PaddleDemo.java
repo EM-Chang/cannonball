@@ -3,7 +3,7 @@ package com.nhnacademy.games.SmallDemo;
 import com.nhnacademy.games.breakout.BreakoutPaddle;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.PaintableBall;
 import javafx.animation.AnimationTimer;
@@ -30,7 +30,7 @@ public class PaddleDemo extends Application {
     public void start(Stage stage) {
         Canvas canvas = new Canvas(WIDTH, HEIGHT);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        DrawingContext drawingContext = new GraphicsContextAdapter(gc);
+        RenderContext drawingContext = new GraphicsContextAdapter(gc);
 
         paddle = new BreakoutPaddle(new Point(350, 550), 100, 20, Color.BLUE, 0.1);
         paddle.setBounds(0, WIDTH);
@@ -74,7 +74,7 @@ public class PaddleDemo extends Application {
         stage.show();
     }
 
-    private void draw(DrawingContext gc) {
+    private void draw(RenderContext gc) {
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, WIDTH, HEIGHT);
         paddle.paint(gc);

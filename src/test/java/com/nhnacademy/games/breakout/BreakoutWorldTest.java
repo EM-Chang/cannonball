@@ -1,7 +1,7 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.behaviorcontracts.Boundable;
-import com.nhnacademy.common.behaviorcontracts.Breakable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Balls.Ball;
@@ -102,7 +102,7 @@ class BreakoutWorldTest {
         BreakoutWorld world = new BreakoutWorld(800, 600);
         PowerUpBrick brick = new PowerUpBrick(200, 100, 40, 20,
                 javafx.scene.paint.Color.GREEN, 20,
-                com.nhnacademy.common.behaviorcontracts.PowerUpType.WIDER_PADDLE, 1.0);
+                com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType.WIDER_PADDLE, 1.0);
         world.addBrick(brick);
 
         Ball ball = new Ball(220, 110, 10);

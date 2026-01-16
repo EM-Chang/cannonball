@@ -1,6 +1,6 @@
 package com.nhnacademy.games.SimpleWorldMVP;
 
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Balls.MovableBox;

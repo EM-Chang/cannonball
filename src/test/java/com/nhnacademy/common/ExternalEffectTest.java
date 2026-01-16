@@ -1,6 +1,6 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.behaviorcontracts.Boundable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable;
 import com.nhnacademy.common.externalEffect.Gravity;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.RectangleBounds;
@@ -52,7 +52,7 @@ class ExternalEffectTest {
         assertEquals(initialSpeed, finalSpeed, initialSpeed * 0.01);
     }
 
-    private static class Floor implements com.nhnacademy.common.behaviorcontracts.Collidable {
+    private static class Floor implements com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable {
         private final Bounds bounds;
 
         private Floor(double x, double y, double width, double height) {
@@ -65,17 +65,17 @@ class ExternalEffectTest {
         }
 
         @Override
-        public void handleCollision(com.nhnacademy.common.behaviorcontracts.Collidable other) {
+        public void handleCollision(com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable other) {
             // no-op for test
         }
 
         @Override
-        public com.nhnacademy.common.behaviorcontracts.CollisionAction getCollisionAction() {
-            return com.nhnacademy.common.behaviorcontracts.CollisionAction.BOUNCE;
+        public com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction getCollisionAction() {
+            return com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction.BOUNCE;
         }
 
         @Override
-        public void setCollisionAction(com.nhnacademy.common.behaviorcontracts.CollisionAction action) {
+        public void setCollisionAction(com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction action) {
             // no-op for test
         }
     }

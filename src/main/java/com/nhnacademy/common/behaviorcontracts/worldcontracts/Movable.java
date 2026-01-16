@@ -1,4 +1,4 @@
-package com.nhnacademy.common.behaviorcontracts;
+package com.nhnacademy.common.behaviorcontracts.worldcontracts;
 
 import com.nhnacademy.common.geometry.Vector2D;
 

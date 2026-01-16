@@ -9,9 +9,11 @@ module com.nhnacademy {
     exports com.nhnacademy.games.BoundedWorldMVP;
     exports com.nhnacademy.games.MovableWorldMVP;
     exports com.nhnacademy.games.breakout;
+    exports com.nhnacademy.games.breakout.studyLab;
     exports com.nhnacademy.games.cannonPlay;
     exports com.nhnacademy.games.GameWithInputManagerMVP;
-    exports com.nhnacademy.common.behaviorcontracts;
+    exports com.nhnacademy.common.behaviorcontracts.gamecontracts;
+    exports com.nhnacademy.common.behaviorcontracts.worldcontracts;
     exports com.nhnacademy.common.geometry;
     exports com.nhnacademy.common.physics;
     exports com.nhnacademy.common.render;

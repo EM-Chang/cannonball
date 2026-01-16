@@ -1,4 +1,4 @@
-package com.nhnacademy.games.breakout;
+package com.nhnacademy.games.breakout.studyLab;
 
 import java.io.BufferedWriter;
 import java.io.IOException;

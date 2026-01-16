@@ -1,9 +1,9 @@
 package com.nhnacademy.common.world.staticForWorld;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;
 
 public class UnbreakableBrick extends StaticObject implements Collidable {
@@ -39,7 +39,7 @@ public class UnbreakableBrick extends StaticObject implements Collidable {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

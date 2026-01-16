@@ -1,11 +1,11 @@
 package com.nhnacademy.common.world;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.behaviorcontracts.Movable;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.Box;
 import java.util.ArrayList;
@@ -115,7 +115,7 @@ public class SimpleWorld {
         render(new GraphicsContextAdapter(gc));
     }
 
-    public void render(DrawingContext gc) {
+    public void render(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

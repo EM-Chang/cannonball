@@ -1,17 +1,17 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.behaviorcontracts.Boundable;
-import com.nhnacademy.common.behaviorcontracts.Breakable;
-import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.Exploding;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
-import com.nhnacademy.common.behaviorcontracts.PowerUpProvider;
-import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.BreakoutGameContext;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Exploding;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.staticForWorld.ExplodingBrick;
 import com.nhnacademy.common.world.staticForWorld.MultiHitBrick;
@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.paint.Color;
 
-public class BreakoutWorld implements BreakoutGame {
+public class BreakoutWorld implements BreakoutGameContext {
     private static final double WALL_THICKNESS = 20;
 
     private final int width;
@@ -415,7 +415,7 @@ public class BreakoutWorld implements BreakoutGame {
         }
     }
 
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

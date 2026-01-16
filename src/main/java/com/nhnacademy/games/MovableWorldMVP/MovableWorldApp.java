@@ -1,6 +1,6 @@
 package com.nhnacademy.games.MovableWorldMVP;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.MovableWorld;
 import javafx.application.Application;
@@ -27,7 +27,7 @@ public class MovableWorldApp extends Application {
 
     private MovableWorld world;
     private Canvas canvas;
-    private DrawingContext drawingContext;
+    private RenderContext drawingContext;
     private GraphicsContext graphicsContext;
     private Label fpsLabel;
     private Label countLabel;

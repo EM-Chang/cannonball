@@ -3,7 +3,7 @@ package com.nhnacademy.games.BoundedWorldMVP;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.BoundedBall;
 import com.nhnacademy.common.world.BoundedWorld;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.MovableBall;
 import com.nhnacademy.common.geometry.Point;
@@ -37,7 +37,7 @@ public class AdvancedCollisionApp extends Application {
 
     private BoundedWorld world;
     private Canvas canvas;
-    private DrawingContext drawingContext;
+    private RenderContext drawingContext;
     private CheckBox gravityCheckbox;
     private Slider ballCountSlider;
     private boolean gravityEnabled = false;

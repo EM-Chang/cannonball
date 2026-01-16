@@ -1,6 +1,6 @@
 package com.nhnacademy.games.breakout;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -26,7 +26,7 @@ public class BreakoutWorldDemo extends Application {
     public void start(Stage stage) {
         Canvas canvas = new Canvas(WIDTH, HEIGHT);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        DrawingContext drawingContext = new GraphicsContextAdapter(gc);
+        RenderContext drawingContext = new GraphicsContextAdapter(gc);
 
         world = new BreakoutWorld(WIDTH, HEIGHT);
         world.createWalls();

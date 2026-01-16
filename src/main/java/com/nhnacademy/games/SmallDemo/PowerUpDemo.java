@@ -1,10 +1,10 @@
 package com.nhnacademy.games.SmallDemo;
 
 import com.nhnacademy.games.breakout.BreakoutPaddle;
-import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
-import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.BreakoutGameContext;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.PowerUp;
 import javafx.animation.AnimationTimer;
@@ -24,7 +24,7 @@ public class PowerUpDemo extends Application {
 
     private final List<PowerUp> powerUps = new ArrayList<>();
     private BreakoutPaddle paddle;
-    private final BreakoutGame noopGame = new BreakoutGame() {
+    private final BreakoutGameContext noopGame = new BreakoutGameContext() {
         @Override
         public void expandPaddle(double factor, double duration) {
             // no-op
@@ -64,7 +64,7 @@ public class PowerUpDemo extends Application {
     public void start(Stage stage) {
         Canvas canvas = new Canvas(WIDTH, HEIGHT);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        DrawingContext drawingContext = new GraphicsContextAdapter(gc);
+        RenderContext drawingContext = new GraphicsContextAdapter(gc);
 
         paddle = new BreakoutPaddle(new Point(350, 550), 100, 20, Color.BLUE, 0.1);
         paddle.setBounds(0, WIDTH);
@@ -109,7 +109,7 @@ public class PowerUpDemo extends Application {
         stage.show();
     }
 
-    private void draw(DrawingContext gc) {
+    private void draw(RenderContext gc) {
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, WIDTH, HEIGHT);
         paddle.paint(gc);

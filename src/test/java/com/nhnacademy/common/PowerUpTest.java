@@ -1,7 +1,7 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.behaviorcontracts.BreakoutGame;
-import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.BreakoutGameContext;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Balls.PowerUp;
@@ -38,7 +38,7 @@ class PowerUpTest {
     @Test
     void testCollectOnPaddleCollision() {
         PowerUp powerUp = new PowerUp(0, 0, PowerUpType.EXTRA_LIFE);
-        TestBreakoutGame game = new TestBreakoutGame();
+        TestBreakoutGameContext game = new TestBreakoutGameContext();
 
         assertFalse(powerUp.isCollected());
         powerUp.applyEffect(game);
@@ -48,7 +48,7 @@ class PowerUpTest {
     @Test
     void testWiderPaddleEffect() {
         PowerUp powerUp = new PowerUp(0, 0, PowerUpType.WIDER_PADDLE);
-        TestBreakoutGame game = new TestBreakoutGame();
+        TestBreakoutGameContext game = new TestBreakoutGameContext();
 
         powerUp.applyEffect(game);
 
@@ -60,14 +60,14 @@ class PowerUpTest {
     @Test
     void testExtraLifeEffect() {
         PowerUp powerUp = new PowerUp(0, 0, PowerUpType.EXTRA_LIFE);
-        TestBreakoutGame game = new TestBreakoutGame();
+        TestBreakoutGameContext game = new TestBreakoutGameContext();
 
         powerUp.applyEffect(game);
 
         assertEquals(1, game.lifeCalls);
     }
 
-    private static class TestBreakoutGame implements BreakoutGame {
+    private static class TestBreakoutGameContext implements BreakoutGameContext {
         private int expandCalls;
         private double expandFactor;
         private double expandDuration;

@@ -1,7 +1,7 @@
 package com.nhnacademy.common.studyLab;
 
-import com.nhnacademy.common.behaviorcontracts.Breakable;
-import com.nhnacademy.common.behaviorcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.world.Balls.Ball;
 

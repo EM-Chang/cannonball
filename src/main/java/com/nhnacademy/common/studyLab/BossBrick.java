@@ -1,7 +1,7 @@
 package com.nhnacademy.common.studyLab;
 
-import com.nhnacademy.common.behaviorcontracts.PowerUpProvider;
-import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import com.nhnacademy.common.world.Balls.PaintableBall;
 import com.nhnacademy.common.world.staticForWorld.MultiHitBrick;
 import com.nhnacademy.games.breakout.BreakoutWorld;

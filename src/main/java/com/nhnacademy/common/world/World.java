@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world;
 
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Ball;
 import lombok.Getter;
 import java.util.ArrayList;
@@ -56,7 +56,7 @@ public class World {
         balls.clear();
     }
 
-    public void draw(DrawingContext gc) {
+    public void draw(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

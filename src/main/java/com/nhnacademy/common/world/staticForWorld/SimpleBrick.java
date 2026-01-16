@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world.staticForWorld;
 
-import com.nhnacademy.common.behaviorcontracts.Breakable;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.paint.Color;
 
 public class SimpleBrick extends StaticObject implements Breakable {
@@ -29,7 +29,7 @@ public class SimpleBrick extends StaticObject implements Breakable {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

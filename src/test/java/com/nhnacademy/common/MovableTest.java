@@ -1,6 +1,6 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.behaviorcontracts.Movable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.world.Balls.Ball;

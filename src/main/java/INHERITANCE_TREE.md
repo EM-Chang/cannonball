@@ -16,13 +16,13 @@ AbstractBall
 └─ SimpleMovableBall (com.nhnacademy.common.world.Balls.SimpleMovableBall)
 ```
 
-## com.nhnacademy.common.behaviorcontracts.Boundable
+## com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable
 ```
 Boundable
-└─ Collidable (com.nhnacademy.common.behaviorcontracts.Collidable)
+└─ Collidable (com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable)
 ```
 
-## com.nhnacademy.common.behaviorcontracts.CollisionAction
+## com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction
 ```
 CollisionAction (enum)
 ```
@@ -100,7 +100,7 @@ Application
 ├─ AdvancedCollisionApp (com.nhnacademy.games.BoundedWorldMVP.AdvancedCollisionApp)
 ├─ SimpleWorldApp (com.nhnacademy.games.SimpleWorldMVP.SimpleWorldApp)
 ├─ BreakoutWorldDemo (com.nhnacademy.games.breakout.BreakoutWorldDemo)
-├─ BreakoutGame (com.nhnacademy.games.breakout.BreakoutGame)
+├─ BreakoutGame (com.nhnacademy.games.breakout.studyLab.BreakoutGame)
 ├─ GameWithInputManager (com.nhnacademy.games.GameWithInputManagerMVP.GameWithInputManager)
 ├─ CannonGame (com.nhnacademy.games.cannonPlay.CannonGame)
 └─ CannonGameWithPane (com.nhnacademy.games.cannonPlay.CannonGameWithPane)

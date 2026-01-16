@@ -1,6 +1,6 @@
 package com.nhnacademy.common.world.Balls;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
 import com.nhnacademy.common.externalEffect.PhysicsObject;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
@@ -87,8 +87,8 @@ public class PhysicsBall extends Ball implements PhysicsObject {
 
     @Override
     public void handleCollision(Collidable other) {
-        if (other instanceof com.nhnacademy.common.behaviorcontracts.Boundable) {
-            Bounds bounds = ((com.nhnacademy.common.behaviorcontracts.Boundable) other).getBounds();
+        if (other instanceof com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable) {
+            Bounds bounds = ((com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable) other).getBounds();
             double bottom = getCenter().getY() + getRadius();
             if (velocity.getY() > 0 && bottom > bounds.getMinY()) {
                 double newY = bounds.getMinY() - getRadius();

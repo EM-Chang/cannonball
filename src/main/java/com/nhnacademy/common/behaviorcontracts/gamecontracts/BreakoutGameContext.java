@@ -1,6 +1,6 @@
-package com.nhnacademy.common.behaviorcontracts;
+package com.nhnacademy.common.behaviorcontracts.gamecontracts;
 
-public interface BreakoutGame {
+public interface BreakoutGameContext {
     void expandPaddle(double factor, double duration);
     void createMultiBalls();
     void addLife();

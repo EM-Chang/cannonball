@@ -1,7 +1,7 @@
 package com.nhnacademy.common.world.staticForWorld;
 
-import com.nhnacademy.common.behaviorcontracts.PowerUpProvider;
-import com.nhnacademy.common.behaviorcontracts.PowerUpType;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.PowerUpProvider.PowerUpType;
 import java.util.Random;
 import javafx.scene.paint.Color;
 

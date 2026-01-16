@@ -1,14 +1,14 @@
 package com.nhnacademy.common.world.Balls;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
 import javafx.scene.paint.Color;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 
 public class Box implements Paintable, Collidable {
     private Point position;
@@ -79,7 +79,7 @@ public class Box implements Paintable, Collidable {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }
@@ -99,17 +99,17 @@ public class Box implements Paintable, Collidable {
         }
         switch (collisionAction) {
             case BOUNCE -> {
-                if (other instanceof com.nhnacademy.common.behaviorcontracts.Movable) {
-                    com.nhnacademy.common.behaviorcontracts.Movable movable =
-                            (com.nhnacademy.common.behaviorcontracts.Movable) other;
+                if (other instanceof com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable) {
+                    com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable movable =
+                            (com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable) other;
                     Vector2D velocity = movable.getVelocity();
                     movable.setVelocity(velocity.multiply(-1));
                 }
             }
             case STOP -> {
-                if (other instanceof com.nhnacademy.common.behaviorcontracts.Movable) {
-                    com.nhnacademy.common.behaviorcontracts.Movable movable =
-                            (com.nhnacademy.common.behaviorcontracts.Movable) other;
+                if (other instanceof com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable) {
+                    com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable movable =
+                            (com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable) other;
                     movable.setVelocity(Vector2D.zero());
                 }
             }

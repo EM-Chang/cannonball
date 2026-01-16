@@ -1,9 +1,9 @@
 package com.nhnacademy.common.world.staticForWorld;
 
-import com.nhnacademy.common.behaviorcontracts.Breakable;
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Breakable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.TargetType;
 import java.util.Random;
 import javafx.scene.paint.Color;
@@ -66,7 +66,7 @@ public class Target extends StaticObject implements Breakable, Collidable {
     }
 
     @Override
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }
@@ -115,7 +115,7 @@ public class Target extends StaticObject implements Breakable, Collidable {
         }
     }
 
-    private void drawCracks(DrawingContext gc) {
+    private void drawCracks(RenderContext gc) {
         gc.setStroke(Color.color(0, 0, 0, 0.6));
         int lines = 3;
         for (int i = 0; i < lines; i++) {

@@ -1,4 +1,4 @@
-package com.nhnacademy.common.behaviorcontracts;
+package com.nhnacademy.common.behaviorcontracts.worldcontracts;
 
 public enum CollisionAction {
     BOUNCE,   // 반사

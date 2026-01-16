@@ -1,12 +1,12 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.behaviorcontracts.Movable;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.Box;
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ class InterfaceTest {
         paintables.add(new Ball(new Point(0, 0), 10));
         paintables.add(new Box(new Point(0, 0), 20, 20, Color.GRAY, CollisionAction.BOUNCE));
 
-        DrawingContext gc = mock(DrawingContext.class);
+        RenderContext gc = mock(RenderContext.class);
         for (Paintable p : paintables) {
             p.paint(gc);
         }

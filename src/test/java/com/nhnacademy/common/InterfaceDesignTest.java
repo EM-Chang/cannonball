@@ -1,16 +1,16 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.behaviorcontracts.Boundable;
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.behaviorcontracts.Movable;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.CircleBounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Ball;
 import com.nhnacademy.common.world.Balls.Box;
 import com.nhnacademy.common.world.Balls.MovableBox;
@@ -37,7 +37,7 @@ class InterfaceDesignTest {
         assertTrue(box instanceof Paintable, "Box가 Paintable을 구현하지 않았습니다");
         assertTrue(triangle instanceof Paintable, "Triangle이 Paintable을 구현하지 않았습니다");
 
-        DrawingContext gc = Mockito.mock(DrawingContext.class);
+        RenderContext gc = Mockito.mock(RenderContext.class);
         assertDoesNotThrow(() -> ball.paint(gc), "Ball.paint() 호출 시 예외 발생");
         assertDoesNotThrow(() -> box.paint(gc), "Box.paint() 호출 시 예외 발생");
         assertDoesNotThrow(() -> triangle.paint(gc), "Triangle.paint() 호출 시 예외 발생");

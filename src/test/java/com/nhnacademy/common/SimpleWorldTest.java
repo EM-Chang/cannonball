@@ -1,14 +1,14 @@
 package com.nhnacademy.common;
 
-import com.nhnacademy.common.behaviorcontracts.Collidable;
-import com.nhnacademy.common.behaviorcontracts.CollisionAction;
-import com.nhnacademy.common.behaviorcontracts.Movable;
-import com.nhnacademy.common.behaviorcontracts.Paintable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.CollisionAction;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Movable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Paintable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.RectangleBounds;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Box;
 import com.nhnacademy.common.world.SimpleWorld;
 import javafx.scene.paint.Color;
@@ -92,7 +92,7 @@ class SimpleWorldTest {
         SimpleWorld world = new SimpleWorld(100, 80);
         PaintableStub paintable = new PaintableStub();
         Object nonPaintable = new Object();
-        DrawingContext gc = mock(DrawingContext.class);
+        RenderContext gc = mock(RenderContext.class);
 
         world.addObject(paintable);
         world.addObject(nonPaintable);
@@ -156,7 +156,7 @@ class SimpleWorldTest {
 
     private static class PaintableStub implements Paintable {
         @Override
-        public void paint(DrawingContext gc) {
+        public void paint(RenderContext gc) {
             gc.fillOval(1, 2, 3, 4);
         }
     }

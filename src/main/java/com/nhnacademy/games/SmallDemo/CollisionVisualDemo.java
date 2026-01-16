@@ -1,6 +1,6 @@
 package com.nhnacademy.games.SmallDemo;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.PaintableBall;
 import javafx.application.Application;
@@ -23,7 +23,7 @@ public class CollisionVisualDemo extends Application {
     public void start(Stage stage) {
         Canvas canvas = new Canvas(800, 600);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        DrawingContext drawingContext = new GraphicsContextAdapter(gc);
+        RenderContext drawingContext = new GraphicsContextAdapter(gc);
 
         // 배경
         gc.setFill(Color.WHITE);

@@ -1,6 +1,6 @@
 package com.nhnacademy.games.SmallDemo;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.PaintableBall;
 import com.nhnacademy.common.world.World;
@@ -24,7 +24,7 @@ public class WorldDrawDemo extends Application {
     public void start(Stage stage) {
         Canvas canvas = new Canvas(800, 600);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        DrawingContext drawingContext = new GraphicsContextAdapter(gc);
+        RenderContext drawingContext = new GraphicsContextAdapter(gc);
 
         // World 생성 및 공 추가
         World world = new World(800, 600);

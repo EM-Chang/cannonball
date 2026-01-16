@@ -2,7 +2,7 @@ package com.nhnacademy.common.world;
 
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Projectile;
 import javafx.scene.paint.Color;
 
@@ -31,7 +31,7 @@ public class Cannon {
         this.angle = -Math.PI / 4.0;
     }
 
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }
@@ -121,7 +121,7 @@ public class Cannon {
         this.barrelWidth = width;
     }
 
-    private void drawBarrel(DrawingContext gc, Color baseColor) {
+    private void drawBarrel(RenderContext gc, Color baseColor) {
         double halfWidth = barrelWidth / 2.0;
         Vector2D dir = new Vector2D(Math.cos(angle), Math.sin(angle));
         Vector2D perp = new Vector2D(-dir.getY(), dir.getX());
@@ -139,7 +139,7 @@ public class Cannon {
         );
     }
 
-    private void drawAimLine(DrawingContext gc) {
+    private void drawAimLine(RenderContext gc) {
         gc.setStroke(Color.color(1, 1, 1, 0.5));
         double step = 12.0;
         Vector2D dir = new Vector2D(Math.cos(angle), Math.sin(angle));
@@ -151,7 +151,7 @@ public class Cannon {
         }
     }
 
-    private void drawPowerGauge(DrawingContext gc, double chargeLevel) {
+    private void drawPowerGauge(RenderContext gc, double chargeLevel) {
         double gaugeX = x - (POWER_GAUGE_WIDTH / 2.0);
         double gaugeY = y + BASE_RADIUS + 10.0;
         gc.setFill(Color.GRAY);

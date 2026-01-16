@@ -2,7 +2,7 @@ package com.nhnacademy.common.world;
 
 import com.nhnacademy.common.externalEffect.PhysicsWorld;
 import com.nhnacademy.common.geometry.Point;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.Balls.Projectile;
 import com.nhnacademy.common.world.staticForWorld.StaticObject;
 import com.nhnacademy.common.world.staticForWorld.Target;
@@ -106,7 +106,7 @@ public class CannonGameWorld extends PhysicsWorld {
         checkWinCondition();
     }
 
-    public void render(DrawingContext gc) {
+    public void render(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }

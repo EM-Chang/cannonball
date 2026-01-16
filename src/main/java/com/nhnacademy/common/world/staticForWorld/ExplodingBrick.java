@@ -1,6 +1,6 @@
 package com.nhnacademy.common.world.staticForWorld;
 
-import com.nhnacademy.common.behaviorcontracts.Exploding;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Exploding;
 import javafx.scene.paint.Color;
 
 public class ExplodingBrick extends SimpleBrick implements Exploding {

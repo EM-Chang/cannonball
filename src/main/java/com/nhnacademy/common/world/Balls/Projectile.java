@@ -1,11 +1,11 @@
 package com.nhnacademy.common.world.Balls;
 
-import com.nhnacademy.common.behaviorcontracts.Boundable;
-import com.nhnacademy.common.behaviorcontracts.Collidable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Boundable;
+import com.nhnacademy.common.behaviorcontracts.worldcontracts.Collidable;
 import com.nhnacademy.common.geometry.Bounds;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.world.ProjectileType;
 import java.util.ArrayList;
 import java.util.List;
@@ -81,7 +81,7 @@ public class Projectile extends PhysicsBall {
         }
     }
 
-    public void paint(DrawingContext gc) {
+    public void paint(RenderContext gc) {
         if (gc == null) {
             throw new IllegalArgumentException("graphicsContext must not be null");
         }
@@ -138,7 +138,7 @@ public class Projectile extends PhysicsBall {
         return result;
     }
 
-    private void drawTrail(DrawingContext gc) {
+    private void drawTrail(RenderContext gc) {
         if (trajectory.size() < 2) {
             return;
         }
@@ -151,14 +151,14 @@ public class Projectile extends PhysicsBall {
         }
     }
 
-    private void drawBody(DrawingContext gc) {
+    private void drawBody(RenderContext gc) {
         Point center = getCenter();
         double radius = getRadius();
         gc.setFill(type.getColor());
         gc.fillOval(center.getX() - radius, center.getY() - radius, radius * 2, radius * 2);
     }
 
-    private void drawExplosion(DrawingContext gc) {
+    private void drawExplosion(RenderContext gc) {
         Point center = getCenter();
         double radius = type.getExplosionRadius();
         gc.setFill(type.getColor().deriveColor(0, 1, 1, 0.5));

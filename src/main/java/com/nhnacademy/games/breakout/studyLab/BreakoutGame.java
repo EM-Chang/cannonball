@@ -1,7 +1,9 @@
-package com.nhnacademy.games.breakout;
+package com.nhnacademy.games.breakout.studyLab;
 
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
+import com.nhnacademy.games.breakout.BreakoutWorld;
+import com.nhnacademy.games.breakout.LevelManager;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -48,7 +50,7 @@ public class BreakoutGame extends Application {
     public void start(Stage stage) {
         Canvas canvas = new Canvas(WIDTH, HEIGHT);
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
-        DrawingContext drawingContext = new GraphicsContextAdapter(graphicsContext);
+        RenderContext drawingContext = new GraphicsContextAdapter(graphicsContext);
 
         if (levelManager == null) {
             levelManager = new LevelManager();
@@ -102,7 +104,7 @@ public class BreakoutGame extends Application {
         world.createBall(WIDTH / 2.0, HEIGHT - 100);
     }
 
-    void updateGame(double deltaTime) {
+    public void updateGame(double deltaTime) {
         if (gameState != GameState.PLAYING) {
             return;
         }
@@ -114,7 +116,7 @@ public class BreakoutGame extends Application {
         checkGameConditions();
     }
 
-    void checkGameConditions() {
+    public void checkGameConditions() {
         if (world.getBalls().isEmpty()) {
             lives--;
             if (lives <= 0) {
@@ -175,7 +177,7 @@ public class BreakoutGame extends Application {
         }
     }
 
-    private void render(DrawingContext gc) {
+    private void render(RenderContext gc) {
         gc.setFill(Color.BLACK);
         gc.fillRect(0, 0, WIDTH, HEIGHT);
 
@@ -183,7 +185,7 @@ public class BreakoutGame extends Application {
         renderUI(gc);
     }
 
-    private void renderUI(DrawingContext gc) {
+    private void renderUI(RenderContext gc) {
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(16));
         gc.setTextAlign(TextAlignment.LEFT);

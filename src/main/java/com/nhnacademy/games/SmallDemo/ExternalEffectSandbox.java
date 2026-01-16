@@ -4,7 +4,7 @@ import com.nhnacademy.common.externalEffect.PhysicsWorld;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
 import com.nhnacademy.common.physics.Material;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.world.Balls.PhysicsBall;
 import java.util.ArrayList;
@@ -41,7 +41,7 @@ public class ExternalEffectSandbox extends Application {
     private Slider windAngleSlider;
     private Slider windStrengthSlider;
     private ChoiceBox<Material> materialChoice;
-    private DrawingContext drawingContext;
+    private RenderContext drawingContext;
     private boolean listenersInitialized;
 
     public static void main(String[] args) {

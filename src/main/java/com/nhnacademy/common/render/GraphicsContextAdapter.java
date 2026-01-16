@@ -1,9 +1,10 @@
 package com.nhnacademy.common.render;
 
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Paint;
 
-public class GraphicsContextAdapter implements DrawingContext {
+public class GraphicsContextAdapter implements RenderContext {
     private final GraphicsContext graphicsContext;
 
     public GraphicsContextAdapter(GraphicsContext graphicsContext) {

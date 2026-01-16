@@ -2,7 +2,7 @@ package com.nhnacademy.games.BoundedWorldMVP;
 
 import com.nhnacademy.common.world.Balls.BoundedBall;
 import com.nhnacademy.common.world.BoundedWorld;
-import com.nhnacademy.common.render.DrawingContext;
+import com.nhnacademy.common.behaviorcontracts.gamecontracts.RenderContext;
 import com.nhnacademy.common.render.GraphicsContextAdapter;
 import com.nhnacademy.common.geometry.Point;
 import com.nhnacademy.common.geometry.Vector2D;
@@ -21,7 +21,7 @@ public class BasicBoundedWorldApp extends Application {
 
     private BoundedWorld world;
     private Canvas canvas;
-    private DrawingContext drawingContext;
+    private RenderContext drawingContext;
 
     public static void main(String[] args) {
         launch(args);

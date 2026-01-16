@@ -1,8 +1,8 @@
-package com.nhnacademy.common.render;
+package com.nhnacademy.common.behaviorcontracts.gamecontracts;
 
 import javafx.scene.paint.Paint;
 
-public interface DrawingContext {
+public interface RenderContext {
     void clearRect(double x, double y, double width, double height);
     void setFill(Paint paint);
     void setStroke(Paint paint);
