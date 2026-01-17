@@ -158,22 +158,30 @@ Understand why `WallCollision` is a nested static class and how it encapsulates 
 - Keep collision results small and explicit.
 
 ## Usage Example (static vs non-static)
-Static nested:
+Static nested class: which can not access non-static members.
+
+Good for logically owned type without coupling with owner(outer)'s instance
+
 `ToWallCollision.WallCollision hit = new ToWallCollision.WallCollision(Wall.LEFT, 2.0);`
 
-Non-static inner (requires outer instance):
+Non-static inner class (requires outer instance):
+
 `ToWallCollision outer = new ToWallCollision();`
+
 `ToWallCollision.WallCollision hit = outer.new WallCollision(Wall.LEFT, 2.0);`
 
-## Refactor to public record
+## Refactor to public record, nested.
 Use a record for concise, immutable collision data.
+
 Example:
+
 `public record WallCollision(Wall wall, double penetration) { }`
 
 Note: inside a class, nested records are implicitly `static`, so `public record` is enough.
 
 # Subscribing to events
 Event subscription (or event handler registration) is the act of attaching a callback to a UI component so it is notified when an event occurs.  
+
 In JavaFX, methods like `setOnMouseMoved(...)` or `setOnKeyPressed(...)` register a handler; when the event fires, JavaFX invokes that handler.  
 Benefits: decouples input logic from rendering, and keeps the response localized to the component that owns the event.
 
